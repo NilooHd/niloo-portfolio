@@ -326,18 +326,196 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   6. Responsive layout
+   6. Header / Nav (Figma: Final / Nav)
+   Sits on top of the hero background, so it is positioned over the hero.
+   Its height is fixed per breakpoint (--header-h) so the hero can leave
+   exactly that much room: 92px desktop, 134px tablet (toggle on a second
+   row), 92px mobile, as in Figma.
    -------------------------------------------------------------------------- */
+:root {
+  --header-h: 92px;
+}
+
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header-h);
+  padding-top: var(--nav-pad-top);
+  padding-bottom: var(--nav-pad-bottom);
+}
+
+/* Logo: the exported SVG is 107×49 with 2px padding; Figma's slot is 103×44.21 */
+.logo {
+  flex-shrink: 0;
+  display: block;
+  width: 103px;
+  height: 44.21px;
+  border-radius: 4px;
+}
+
+.logo img {
+  margin: -2px;
+  max-width: none;
+}
+
+/* Links + theme toggle wrap like Figma's auto layout (row gap 12px) */
+.site-header__links {
+  flex: 1 0 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px var(--nav-link-gap);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-link-gap);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  color: var(--c-brand-blue);
+  white-space: nowrap;
+}
+
+/* Hover: pink underline grows from the left (same language as the other links) */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--c-brand-pink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms ease-out;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Theme toggle: pill with a highlight that slides to the selected option */
+.theme-toggle {
+  --toggle-border: color-mix(in srgb, var(--c-text-heading) 30%, transparent);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--toggle-border);
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .theme-toggle {
+  --toggle-border: var(--c-text-heading);
+}
+
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 10px) / 2);
+  border-radius: 999px;
+  background-color: var(--c-brand-blue);
+  transition: transform 300ms ease, background-color 300ms ease;
+}
+
+[data-theme="dark"] .theme-toggle::before {
+  transform: translateX(calc(100% + 2px));
+}
+
+.theme-toggle__option {
+  position: relative;
+  z-index: 1;
+  padding: 7px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 300ms ease;
+}
+
+/* "Light" is white on the blue pill (light) and white on the dark page (dark) */
+.theme-toggle__option--light {
+  color: #FFFFFF;
+}
+
+.theme-toggle__option--dark {
+  color: var(--c-toggle-dark-label);
+}
+
+/* Bigger touch target (44px) without changing the look */
+.theme-toggle__option::after {
+  content: "";
+  position: absolute;
+  inset: -7px -1px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive layout
+   -------------------------------------------------------------------------- */
+
+/* Tablet + mobile (≤ 1199px): nav links on the first row, theme toggle on the
+   second row */
+@media (max-width: 1199px) {
+  :root {
+    --header-h: 134px;
+  }
+
+  .nav-list {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}
 
 /* Mobile (≤ 768px): full-width container with mobile padding */
 @media (max-width: 768px) {
+  :root {
+    /* 92px like Figma: the two nav rows are centred and overflow the padding
+       a little, exactly as in the Figma mobile frame */
+    --header-h: 92px;
+  }
+
   .container {
     max-width: none;
+  }
+
+  .site-header__links {
+    gap: 12px;
+  }
+
+  /* Bigger touch targets for the nav links (44px tall) */
+  .nav-link {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+
+  .nav-link::after {
+    bottom: 6px;
   }
 }
 
 /* --------------------------------------------------------------------------
-   7. Reduced motion: no scale/grow animations, instant state changes
+   8. Reduced motion: no scale/grow animations, instant state changes
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,

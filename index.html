@@ -46,8 +46,29 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Final / Nav: step 2 -->
+  <!-- Final / Nav -->
   <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="logo" href="#top" aria-label="Niloo, back to top">
+        <img class="only-light" src="images/logo-light.svg" width="107" height="49" alt="">
+        <img class="only-dark" src="images/logo-dark.svg" width="107" height="49" alt="">
+      </a>
+
+      <div class="site-header__links">
+        <nav aria-label="Main">
+          <ul class="nav-list">
+            <li><a class="nav-link t-nav" href="#work">Work</a></li>
+            <li><a class="nav-link t-nav" href="#about">About</a></li>
+            <li><a class="nav-link t-nav" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="theme-toggle" role="group" aria-label="Colour theme">
+          <button class="theme-toggle__option theme-toggle__option--light t-small" type="button" data-theme-option="light" aria-pressed="true">Light<span class="visually-hidden"> mode</span></button>
+          <button class="theme-toggle__option theme-toggle__option--dark t-small" type="button" data-theme-option="dark" aria-pressed="false">Dark<span class="visually-hidden"> mode</span></button>
+        </div>
+      </div>
+    </div>
   </header>
 
   <main id="main">
