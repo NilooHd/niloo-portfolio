@@ -763,7 +763,99 @@ html.theme-transition *::after {
   transform-origin: 50% 33.98%;
 }
 
+/* Mouse lean (idea 4): js/main.js sets --lean when the pointer comes near
+   the flower; the sway keeps running inside, the lean is added on top and
+   eases back to 0 when the pointer moves away. Pivot = base of the stem. */
+.flower-lean {
+  position: absolute;
+  inset: 0;
+  transform-origin: 53.1% 100%;
+  transform: rotate(var(--lean, 0deg));
+  transition: transform 1.1s cubic-bezier(0.22, 0.7, 0.3, 1);
+}
+
+/* Holds the head so it can close and reopen (idea 5) without touching the
+   head's own sway. Pivot = where the head meets the stem. */
+.flower__bloom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 33.89%;
+}
+
+/* Day/night bloom (idea 5): the head closes a little and opens again */
+.flower__bloom.is-blooming {
+  animation: flower-close-open 1.8s ease-in-out;
+}
+
+[data-theme="dark"] .flower__bloom.is-blooming {
+  animation: flower-close-open 1.8s ease-in-out, flower-night-glow 2.4s ease-out;
+}
+
+@keyframes flower-close-open {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.72, 0.9);
+  }
+}
+
+@keyframes flower-night-glow {
+  0%,
+  100% {
+    filter: none;
+  }
+  45% {
+    filter: drop-shadow(0 0 14px rgba(91, 184, 245, 0.75));
+  }
+}
+
+/* Pollen (idea 2): tiny dots rising and twinkling around the head */
+.pollen {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background-color: #BFE6FF;
+  box-shadow: 0 0 4px rgba(91, 184, 245, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .pollen {
+  background-color: #DCF2FF;
+  box-shadow: 0 0 8px 1px rgba(91, 184, 245, 0.9);
+}
+
+@keyframes pollen-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 12px);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.35;
+    transform: translate(8px, -24px);
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, -64px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .pollen {
+    animation: pollen-float var(--t) ease-in-out var(--d) infinite;
+  }
+
   .hero__flower-art {
     transform-origin: 53.1% 100%;
     animation: flower-drift 11s ease-in-out infinite;
@@ -1005,6 +1097,33 @@ html.theme-transition *::after {
 
   .stage:hover .stage__icon-active,
   .stage:focus-within .stage__icon-active {
+    opacity: 1;
+  }
+}
+
+/* The lily icon also grows once when the card scrolls into view (idea 3), so
+   phone visitors (no hover) see it too. js/main.js adds .is-playing. */
+.stage.is-playing .petal {
+  fill-opacity: 0.62;
+}
+
+.stage.is-playing .grow,
+.stage.is-playing .stage__icon-rest .dots {
+  opacity: 1;
+}
+
+@supports (d: path("M0 0")) {
+  .stage.is-playing .stage__icon-rest [style*="--d"] {
+    d: var(--d);
+  }
+}
+
+@supports not (d: path("M0 0")) {
+  .stage.is-playing .stage__icon-rest {
+    opacity: 0;
+  }
+
+  .stage.is-playing .stage__icon-active {
     opacity: 1;
   }
 }
@@ -1312,7 +1431,8 @@ html.theme-transition *::after {
 }
 
 /* Hover: the lily grows from the bottom of the arch (800ms ease-out) */
-.portrait:hover .portrait__lily {
+.portrait:hover .portrait__lily,
+.portrait.is-bloomed .portrait__lily {
   opacity: 1;
   transform: scale(1);
 }
@@ -1524,7 +1644,71 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   13. Responsive layout
+   13. Living details (extras beyond the Figma file, all off with reduced motion)
+   -------------------------------------------------------------------------- */
+
+/* Bloom in on scroll (idea 3): elements rise and fade in when they come
+   into view; --i staggers cards so they appear one after another. Uses an
+   animation (not a transition) so the hover transitions keep working. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-reveal] {
+    opacity: 0;
+  }
+
+  .js-reveal [data-reveal].is-visible {
+    animation: bloom-in 0.9s cubic-bezier(0.22, 0.7, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 140ms);
+  }
+}
+
+@keyframes bloom-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Click bloom (idea 1) and theme sparkles (idea 5): little petals and pollen
+   made by js/main.js in a layer above the page that ignores the mouse */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fx-petal,
+.fx-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+}
+
+.fx-petal {
+  width: 10px;
+  height: 17px;
+  margin: -8px 0 0 -5px;
+  border: 1px solid rgba(47, 134, 214, 0.45);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+}
+
+.fx-dot {
+  border-radius: 50%;
+}
+
+[data-theme="dark"] .fx-petal,
+[data-theme="dark"] .fx-dot {
+  box-shadow: 0 0 8px rgba(91, 184, 245, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   14. Responsive layout
    -------------------------------------------------------------------------- */
 
 /* Tablet + mobile (≤ 1199px): nav links on the first row, theme toggle on the
@@ -1606,7 +1790,7 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   14. Reduced motion: no scale/grow animations, instant state changes
+   15. Reduced motion: no scale/grow animations, instant state changes
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,

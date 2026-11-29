@@ -2,7 +2,19 @@
 
 One-page portfolio for Niloofar Haddadi, built in semantic HTML and plain CSS from the Figma file
 *Niloo-Portfolio-2026 › Moodboard* (03 Final Design, 04 Components, 05 Dev Handoff).
-The only JavaScript is the Light/Dark theme toggle.
+
+## Living details (added beyond the Figma file)
+
+- The hero flower sways like a brush in the wind (stem from the ground, head follows a moment later),
+  and leans away from the mouse when it comes near.
+- Pollen floats up around the flower; it glows in dark mode.
+- Clicking empty space releases a few petals and pollen dots.
+- Sections bloom in as you scroll; the lily icons grow once when they appear (on phones they stay
+  grown, and the portrait lily appears by itself, since phones can't hover).
+- Switching Light/Dark makes the flower close and reopen (with a glow and sparkles at night).
+
+Everything is turned off for visitors who choose "reduce motion" in their system settings.
+`js/main.js` holds the theme toggle and these effects (the Dev Handoff planned JS for the toggle only).
 
 ## Files
 
@@ -11,7 +23,7 @@ The only JavaScript is the Light/Dark theme toggle.
 | `index.html` | The page |
 | `css/tokens.css` | Design tokens, copied unchanged from Figma › 05 Dev Handoff |
 | `css/styles.css` | All styles, in sections that follow the Figma components |
-| `js/main.js` | Light/Dark toggle (remembers the choice, follows the system on the first visit) |
+| `js/main.js` | Light/Dark toggle (remembers the choice, follows the system on the first visit) and the living details |
 | `images/` | Logo, flowers, icons, hero photo, grain textures, favicons, link-preview image |
 | `files/cv-niloofar-haddadi.pdf` | CV used by the "See my CV" button (Contact) |
 | `PLAN.md` | The build plan and decisions |

@@ -34,6 +34,8 @@
         theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       document.documentElement.setAttribute("data-theme", theme);
+      // Lets CSS hide "bloom in on scroll" elements until js/main.js reveals them
+      if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
     })();
   </script>
 
@@ -103,14 +105,31 @@
                  the stem + leaves sway from the ground, the head follows a moment
                  later and tilts a little further, like a brush in the wind. -->
             <div class="hero__flower-art">
-              <div class="flower only-light">
-                <img class="flower__stem" src="images/flower-hero-light-stem.svg" width="452" height="721" alt="">
-                <img class="flower__head" src="images/flower-hero-light-head.svg" width="452" height="721" alt="">
+              <!-- .flower-lean: extra lean away from the mouse (js/main.js), on top of the sway -->
+              <div class="flower-lean">
+                <div class="flower only-light">
+                  <img class="flower__stem" src="images/flower-hero-light-stem.svg" width="452" height="721" alt="">
+                  <!-- .flower__bloom: closes and reopens when the theme changes -->
+                  <div class="flower__bloom">
+                    <img class="flower__head" src="images/flower-hero-light-head.svg" width="452" height="721" alt="">
+                  </div>
+                </div>
+                <div class="flower only-dark">
+                  <img class="flower__stem" src="images/flower-hero-dark-stem.svg" width="452" height="721" alt="">
+                  <div class="flower__bloom">
+                    <img class="flower__head" src="images/flower-hero-dark-head.svg" width="452" height="721" alt="">
+                  </div>
+                </div>
               </div>
-              <div class="flower only-dark">
-                <img class="flower__stem" src="images/flower-hero-dark-stem.svg" width="452" height="721" alt="">
-                <img class="flower__head" src="images/flower-hero-dark-head.svg" width="452" height="721" alt="">
-              </div>
+              <!-- Pollen drifting up around the flower head -->
+              <span class="pollen" style="--x: 34%; --y: 30%; --s: 4px; --t: 7s; --d: -1s"></span>
+              <span class="pollen" style="--x: 44%; --y: 22%; --s: 3px; --t: 8.5s; --d: -4s"></span>
+              <span class="pollen" style="--x: 56%; --y: 26%; --s: 5px; --t: 6.5s; --d: -2.5s"></span>
+              <span class="pollen" style="--x: 64%; --y: 34%; --s: 3px; --t: 9s; --d: -6s"></span>
+              <span class="pollen" style="--x: 40%; --y: 38%; --s: 3px; --t: 7.5s; --d: -3.5s"></span>
+              <span class="pollen" style="--x: 60%; --y: 18%; --s: 4px; --t: 8s; --d: -5.5s"></span>
+              <span class="pollen" style="--x: 30%; --y: 20%; --s: 2px; --t: 9.5s; --d: -7s"></span>
+              <span class="pollen" style="--x: 70%; --y: 24%; --s: 2px; --t: 7s; --d: -0.5s"></span>
             </div>
           </div>
         </div>
@@ -124,7 +143,7 @@
     <!-- Final / Sections › Process (+ Process Stage component) -->
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="container section__inner">
-        <header class="section-header">
+        <header class="section-header" data-reveal>
           <p class="eyebrow t-eyebrow">My process</p>
           <h2 id="process-title" class="section-header__title t-h2">How ideas bloom</h2>
           <p class="section-header__intro t-body-l">Every project grows the way a flower does - from roots beneath the surface to a bloom you can see.</p>
@@ -134,7 +153,7 @@
              morphs to the "active" icon (CSS d: path(...)), like Figma's Smart Animate.
              Paths from images/icon-*-rest.svg / icon-*-active.svg. -->
         <ol class="stages">
-          <li class="stage">
+          <li class="stage" data-reveal style="--i: 0">
             <svg class="stage__icon" viewBox="2 2 80 80" width="80" height="80" aria-hidden="true" focusable="false">
               <g class="stage__icon-rest">
                 <path class="ink" d="M12 35.3334H72"/>
@@ -155,7 +174,7 @@
             <svg class="stage__arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 10H16M11 15L16 10L11 5"/></svg>
           </li>
 
-          <li class="stage">
+          <li class="stage" data-reveal style="--i: 1">
             <svg class="stage__icon" viewBox="2 2 80 80" width="80" height="80" aria-hidden="true" focusable="false">
               <g class="stage__icon-rest">
                 <path class="ink" d="M42 75.3334V38.6667" style="--d: path('M42 75.3333V27')"/>
@@ -174,7 +193,7 @@
             <svg class="stage__arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 10H16M11 15L16 10L11 5"/></svg>
           </li>
 
-          <li class="stage">
+          <li class="stage" data-reveal style="--i: 2">
             <svg class="stage__icon" viewBox="2 2 80 80" width="80" height="80" aria-hidden="true" focusable="false">
               <g class="stage__icon-rest">
                 <path class="ink" d="M42 75.3333V47"/>
@@ -195,7 +214,7 @@
             <svg class="stage__arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 10H16M11 15L16 10L11 5"/></svg>
           </li>
 
-          <li class="stage">
+          <li class="stage" data-reveal style="--i: 3">
             <svg class="stage__icon" viewBox="2 2 80 80" width="80" height="80" aria-hidden="true" focusable="false">
               <g class="stage__icon-rest">
                 <path class="ink" d="M42 75.3333V50.3333"/>
@@ -236,7 +255,7 @@
     <!-- Final / Sections › Work (+ Final / Project Card) -->
     <section class="section work" id="work" aria-labelledby="work-title">
       <div class="container section__inner">
-        <div class="work__header">
+        <div class="work__header" data-reveal>
           <header class="section-header">
             <h2 id="work-title" class="section-header__title t-h2">Projects that grew</h2>
             <p class="section-header__intro t-body-l">Identity, editorial and digital work - each one rooted in research and grown with care.</p>
@@ -245,7 +264,7 @@
         </div>
 
         <ul class="projects">
-          <li class="project">
+          <li class="project" data-reveal style="--i: 0">
             <!-- Cover: put images/project-1.jpg in the images folder and it replaces the placeholder -->
             <div class="project__cover" aria-hidden="true">
               <div class="project__placeholder">
@@ -269,7 +288,7 @@
             </a>
           </li>
 
-          <li class="project">
+          <li class="project" data-reveal style="--i: 1">
             <!-- Cover: put images/project-2.jpg in the images folder and it replaces the placeholder -->
             <div class="project__cover" aria-hidden="true">
               <div class="project__placeholder">
@@ -293,7 +312,7 @@
             </a>
           </li>
 
-          <li class="project">
+          <li class="project" data-reveal style="--i: 0">
             <!-- Cover: put images/project-3.jpg in the images folder and it replaces the placeholder -->
             <div class="project__cover" aria-hidden="true">
               <div class="project__placeholder">
@@ -317,7 +336,7 @@
             </a>
           </li>
 
-          <li class="project">
+          <li class="project" data-reveal style="--i: 1">
             <!-- Cover: put images/project-4.jpg in the images folder and it replaces the placeholder -->
             <div class="project__cover" aria-hidden="true">
               <div class="project__placeholder">
@@ -341,7 +360,7 @@
             </a>
           </li>
 
-          <li class="project">
+          <li class="project" data-reveal style="--i: 0">
             <!-- Cover: put images/project-5.jpg in the images folder and it replaces the placeholder -->
             <div class="project__cover" aria-hidden="true">
               <div class="project__placeholder">
@@ -365,7 +384,7 @@
             </a>
           </li>
 
-          <li class="project">
+          <li class="project" data-reveal style="--i: 1">
             <!-- Cover: put images/project-6.jpg in the images folder and it replaces the placeholder -->
             <div class="project__cover" aria-hidden="true">
               <div class="project__placeholder">
@@ -396,7 +415,7 @@
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about__row">
         <!-- Portrait: put images/portrait.jpg in the images folder and it replaces the placeholder -->
-        <div class="portrait">
+        <div class="portrait" data-reveal>
           <div class="portrait__arch">
             <div class="portrait__placeholder" aria-hidden="true">
               <svg class="portrait__icon" viewBox="0 0 72 72" width="120" height="120" focusable="false">
@@ -418,7 +437,7 @@
           </div>
         </div>
 
-        <div class="about__text">
+        <div class="about__text" data-reveal style="--i: 1">
           <h2 id="about-title" class="about__title t-h2">About me</h2>
           <div class="about__body t-body-l">
             <p>My name, Niloofar, means water lily in Persian. A water lily grows from muddy water and still opens calm and clear on the surface - and that's how I think about design: taking something complex and helping it bloom into something simple.</p>
@@ -444,7 +463,7 @@
 
     <!-- Final / Sections › Contact -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container contact__inner">
+      <div class="container contact__inner" data-reveal>
         <h2 id="contact-title" class="contact__title t-display-xl">Let’s create something that blooms.</h2>
         <p class="contact__intro t-body-l">Open to freelance projects, collaborations and full-time roles. Let’s talk about what you want to grow.</p>
         <div class="contact__actions">
