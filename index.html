@@ -380,10 +380,58 @@
       </div>
     </section>
 
-    <!-- Final / Sections › About: step 6 -->
+    <!-- Final / Sections › About (+ Final / Portrait) -->
     <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <h2 id="about-title" class="t-h2">About me</h2>
+      <div class="container about__row">
+        <!-- Portrait: put images/portrait.jpg in the images folder and it replaces the placeholder -->
+        <div class="portrait">
+          <div class="portrait__arch">
+            <div class="portrait__placeholder" aria-hidden="true">
+              <svg class="portrait__icon" viewBox="0 0 72 72" width="120" height="120" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="portrait__placeholder-text t-caption">Add portrait</span>
+            </div>
+            <div class="portrait__image" role="img" aria-label="Portrait of Niloofar Haddadi" style="background-image: url('images/portrait.jpg')"></div>
+          </div>
+          <!-- Hover: the hero lily grows up from the bottom-left of the arch -->
+          <div class="portrait__lily" aria-hidden="true">
+            <img class="only-light" src="images/flower-portrait-light.svg" width="166" height="262" alt="">
+            <img class="only-dark" src="images/flower-portrait-dark.svg" width="166" height="262" alt="">
+          </div>
+        </div>
+
+        <div class="about__text">
+          <h2 id="about-title" class="about__title t-h2">About me</h2>
+          <div class="about__body t-body-l">
+            <p>My name, Niloofar, means water lily in Persian. A water lily grows from muddy water and still opens calm and clear on the surface - and that's how I think about design: taking something complex and helping it bloom into something simple.</p>
+            <p>Outside of design, I like exercising, spending time in the nature, listening to positive podcasts and watching movies.</p>
+          </div>
+
+          <div class="skills">
+            <h3 class="skills__title t-caption">Key competences</h3>
+            <ul class="skills__list">
+              <li class="chip t-chip">UI/UX design</li>
+              <li class="chip t-chip">Digital content</li>
+              <li class="chip t-chip">Figma</li>
+              <li class="chip t-chip">Adobe programs</li>
+              <li class="chip t-chip">WordPress</li>
+              <li class="chip t-chip">Frontend (HTML, CSS, Bootstrap)</li>
+              <li class="chip t-chip">Teamwork</li>
+              <li class="chip t-chip">AI tools</li>
+            </ul>
+          </div>
+
+          <div class="about__ctas">
+            <a class="btn-primary btn-primary--compact t-label" href="files/cv-niloofar-haddadi.pdf" download>Download CV</a>
+            <a class="link-underline t-label" href="#contact">Get in touch</a>
+          </div>
+        </div>
       </div>
     </section>
 
