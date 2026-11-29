@@ -576,7 +576,7 @@ html.theme-transition *::after {
   position: relative;
   display: inline-block;
   padding-bottom: 8px;
-  color: var(--c-hero-headline);
+  color: var(--c-text-primary);
   white-space: nowrap;
 }
 
@@ -957,7 +957,181 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   10. Responsive layout
+   10. Work (Figma: Final / Sections › Work + Final / Project Card)
+   -------------------------------------------------------------------------- */
+
+/* Title + intro on the left, "View all work" bottom-right (wraps on mobile) */
+.work__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+
+/* 2 columns (598px at 1440) → 1 column on mobile */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--grid-gap-y) var(--grid-gap-x);
+}
+
+.project {
+  --project-ease: 400ms ease-out;
+  --project-ink: var(--c-icon-stroke);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--stack-md);
+}
+
+/* Cover: 420px tall (260 on mobile), radius 24, tinted placeholder */
+.project__cover {
+  position: relative;
+  width: 100%;
+  height: var(--work-cover-h);
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: var(--c-bg-tint);
+  transition: background-color var(--project-ease);
+}
+
+.project__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.project__lily {
+  transition: opacity var(--project-ease);
+}
+
+.project__lily .ink {
+  fill: none;
+  stroke: var(--project-ink);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  transition: stroke var(--project-ease);
+}
+
+.project__lily .petal {
+  fill: #5BB8F5;
+  fill-opacity: 0.32;
+  stroke: #2F86D6;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/* In dark mode Figma dims the lily to 55% */
+[data-theme="dark"] .project__lily {
+  opacity: 0.55;
+}
+
+.project__placeholder-text {
+  color: var(--c-text-muted);
+  white-space: nowrap;
+  transition: color var(--project-ease);
+}
+
+/* Drop-in image: shows images/project-N.jpg on top of the placeholder as
+   soon as that file exists (a missing file simply leaves the placeholder). */
+.project__image {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: transform 600ms ease-out;
+}
+
+.project__title {
+  color: var(--c-text-heading);
+}
+
+.project__text {
+  color: var(--c-text-body);
+}
+
+/* Link: label + arrow, pink underline grows from 36px to the full width */
+.project__link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--c-text-primary);
+}
+
+.project__link::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background-color: var(--c-brand-pink);
+  transition: width var(--project-ease);
+}
+
+.project__link-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.project__arrow {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hover / focus (400ms ease-out): cover tints, lily brightens, underline grows.
+   Hover colours are fixed in Figma, so they also apply in dark mode. */
+.project:hover,
+.project:focus-within {
+  --project-ink: #11485F;
+}
+
+.project:hover .project__cover,
+.project:focus-within .project__cover {
+  background-color: var(--c-hover-bg);
+}
+
+.project:hover .project__lily,
+.project:focus-within .project__lily {
+  opacity: 1;
+}
+
+.project:hover .project__placeholder-text,
+.project:focus-within .project__placeholder-text {
+  color: #1E2F38;
+}
+
+.project:hover .project__link::after,
+.project:focus-within .project__link::after {
+  width: 100%;
+}
+
+/* With a real cover image: a gentle zoom instead of the tint */
+.project:hover .project__image,
+.project:focus-within .project__image {
+  transform: scale(1.03);
+}
+
+@media (max-width: 768px) {
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive layout
    -------------------------------------------------------------------------- */
 
 /* Tablet + mobile (≤ 1199px): nav links on the first row, theme toggle on the
@@ -1001,7 +1175,7 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   11. Reduced motion: no scale/grow animations, instant state changes
+   12. Reduced motion: no scale/grow animations, instant state changes
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
