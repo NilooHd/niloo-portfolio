@@ -5,4 +5,4 @@ desktop.ini
 
 # Editor / local tool settings
 .vscode/
-.claude/settings.local.json
+.claude/

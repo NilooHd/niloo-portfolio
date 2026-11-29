@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Niloofar Haddadi · Digital Designer</title>
+  <meta name="description" content="Niloofar Haddadi is a digital designer bringing clarity to complex ideas through UI/UX, visual identity and digital content.">
+  <meta name="author" content="Niloofar Haddadi">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F9F9F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A171C" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph (link previews) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Niloofar Haddadi · Digital Designer">
+  <meta property="og:description" content="In a complex world, I help ideas bloom. UI/UX, visual identity and digital content.">
+  <meta property="og:image" content="images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicons -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/favicon-180.png">
+
+  <!-- Theme: set before first paint so the page never flashes the wrong theme -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <!-- Fonts: Raleway 100/300/800, Figtree 400/500/600 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Raleway:wght@100;300;800&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Final / Nav: step 2 -->
+  <header class="site-header" id="top">
+  </header>
+
+  <main id="main">
+    <!-- Final / Hero: step 3 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title" class="t-display-name">Niloofar Haddadi</h1>
+      </div>
+    </section>
+
+    <!-- Final / Sections › Process: step 4 -->
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <h2 id="process-title" class="t-h2">How ideas bloom</h2>
+      </div>
+    </section>
+
+    <!-- Final / Sections › Work: step 5 -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <h2 id="work-title" class="t-h2">Projects that grew</h2>
+      </div>
+    </section>
+
+    <!-- Final / Sections › About: step 6 -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title" class="t-h2">About me</h2>
+      </div>
+    </section>
+
+    <!-- Final / Sections › Contact: step 7 -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title" class="t-display-xl">Let’s create something that blooms.</h2>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: step 7 -->
+  <footer class="site-footer">
+  </footer>
+</body>
+</html>

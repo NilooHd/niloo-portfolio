@@ -1,0 +1,148 @@
+/* Generated from Figma variables — Final · Colors & Final · Layout */
+:root {
+  --font-display: "Raleway", sans-serif;
+  --font-body: "Figtree", sans-serif;
+
+  /* Colours — light (default) */
+  --c-bg-page: #F9F9F9;
+  --c-bg-surface: #FFFFFF;
+  --c-bg-tint: #F4EDEB;
+  --c-text-primary: #0F172A;
+  --c-text-heading: #11485F;
+  --c-text-body: #344955;
+  --c-text-muted: #6B7C85;
+  --c-text-label: #0A2A39;
+  --c-brand-pink: #F7A3A2;
+  --c-brand-pink-strong: #E58584;
+  --c-line: #E2E6E8;
+  --c-button-text: #FFFFFF;
+  --c-icon-stroke: #11485F;
+  --c-hover-bg: #DCE3EA;
+  --c-hero-headline: #012D38;
+  --c-hero-intro: #344955;
+  --c-brand-blue: #1F6BB0;
+  --c-brand-gradient-start: #1F6BB0;
+  --c-brand-gradient-end: #5A5FB0;
+  --c-logo-dot: #E58584;
+  --c-brand-flower-blue: #5BB8F5;
+  --c-toggle-dark-label: #11485F;
+  --gradient-primary: linear-gradient(90deg, var(--c-brand-gradient-start), var(--c-brand-gradient-end));
+
+  /* Layout — desktop (default, design width 1440) */
+  --page-width: 1440px;
+  --page-pad-x: 102px;
+  --section-pad-y: 112px;
+  --section-gap: 64px;
+  --header-w: 720px;
+  --stack-lg: 32px;
+  --stack-md: 20px;
+  --grid-gap-x: 40px;
+  --grid-gap-y: 72px;
+  --work-card-w: 598px;
+  --work-cover-h: 420px;
+  --about-art-w: 460px;
+  --about-art-h: 560px;
+  --about-text-w: 640px;
+  --type-display: 112px;
+  --type-h2: 64px;
+  --type-h3: 34px;
+  --type-stage: 44px;
+  --type-body-l: 20px;
+  --type-body: 17px;
+  --type-eyebrow: 14px;
+  --hero-name: 96px;
+  --hero-headline: 28px;
+  --hero-intro: 19px;
+  --hero-eyebrow: 16px;
+  --hero-button: 18px;
+  --hero-pad-top: 88px;
+  --hero-pad-right: 40px;
+  --hero-pad-bottom: 40px;
+  --hero-gap: 40px;
+  --hero-row-gap: 64px;
+  --hero-intro-gap: 32px;
+  --hero-eyebrow-gap: 32px;
+  --hero-cta-gap: 40px;
+  --hero-intro-w: 560px;
+  --hero-flower-w: 448px;
+  --hero-flower-art-w: 448px;
+  --hero-flower-art-h: 717px;
+  --hero-flower-pad: 182px;
+  --nav-pad-top: 32px;
+  --nav-pad-bottom: 16px;
+  --nav-link: 28px;
+  --nav-link-gap: 64px;
+}
+
+[data-theme="dark"] {
+  --c-bg-page: #0A171C;
+  --c-bg-surface: #10232B;
+  --c-bg-tint: #132A33;
+  --c-text-primary: #FFFFFF;
+  --c-text-heading: #FFFFFF;
+  --c-text-body: #C3CFD4;
+  --c-text-muted: #8FA3AB;
+  --c-text-label: #FFFFFF;
+  --c-brand-pink-strong: #F7A3A2;
+  --c-line: #22383F;
+  --c-button-text: #012D38;
+  --c-icon-stroke: #DCEBEF;
+  --c-hover-bg: #EED2D1;
+  --c-hero-headline: #FFFFFF;
+  --c-hero-intro: #FFFFFFD1;
+  --c-brand-blue: #FFFFFF;
+  --c-brand-gradient-start: #FFFFFF;
+  --c-brand-gradient-end: #FFFFFF;
+  --c-logo-dot: #F7A3A2;
+  --c-toggle-dark-label: #012D38;
+}
+
+/* Mobile (design width 390) */
+@media (max-width: 768px) {
+  :root {
+    --page-width: 390px;
+    --page-pad-x: 24px;
+    --section-pad-y: 72px;
+    --section-gap: 40px;
+    --header-w: 342px;
+    --stack-lg: 24px;
+    --stack-md: 16px;
+    --grid-gap-x: 24px;
+    --grid-gap-y: 48px;
+    --work-card-w: 342px;
+    --work-cover-h: 260px;
+    --about-art-w: 342px;
+    --about-art-h: 420px;
+    --about-text-w: 342px;
+    --type-display: 52px;
+    --type-h2: 40px;
+    --type-h3: 28px;
+    --type-stage: 36px;
+    --type-body-l: 17px;
+    --type-body: 16px;
+    --type-eyebrow: 12px;
+    --hero-name: 48px;
+    --hero-headline: 22px;
+    --hero-intro: 17px;
+    --hero-eyebrow: 13px;
+    --hero-button: 16px;
+    --hero-pad-top: 40px;
+    --hero-pad-right: 24px;
+    --hero-pad-bottom: 32px;
+    --hero-gap: 32px;
+    --hero-row-gap: 40px;
+    --hero-intro-gap: 20px;
+    --hero-eyebrow-gap: 20px;
+    --hero-cta-gap: 28px;
+    --hero-intro-w: 342px;
+    --hero-flower-w: 342px;
+    --hero-flower-art-w: 224px;
+    --hero-flower-art-h: 358px;
+    --hero-flower-pad: 0px;
+    --nav-pad-top: 24px;
+    --nav-pad-bottom: 12px;
+    --nav-link: 16px;
+    --nav-link-gap: 24px;
+  }
+}
+
