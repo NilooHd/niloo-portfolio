@@ -38,9 +38,11 @@ visitors don't see it.
 
 - "View case study", "See more" and "View all work" point to `#`. Replace with real links
   in `index.html` when the case studies exist.
-- Link previews (Discord, LinkedIn): when the site is live, change
-  `<meta property="og:image" content="images/og-image.png">` in `index.html` to the full
-  address, e.g. `https://USERNAME.github.io/niloo-portfolio/images/og-image.png`.
+
+## Live site
+
+https://niloohd.github.io/niloo-portfolio/ (link previews and the canonical URL in
+`index.html` point here; update them if the repository is ever renamed).
 
 ## Publishing
 
