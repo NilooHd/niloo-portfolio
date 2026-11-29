@@ -105,8 +105,58 @@ html.theme-transition *::after {
   padding-inline: var(--page-pad-x);
 }
 
+/* Page sections: page colour with a fine grain ("Texture / Light|Dark" in
+   Figma). The tiles are opaque noise matched to Figma's renders. */
 .section {
+  position: relative;
   padding-block: var(--section-pad-y);
+  background: var(--c-bg-page) url("../images/texture-light.png") repeat;
+}
+
+[data-theme="dark"] .section {
+  background-image: url("../images/texture-dark.png");
+}
+
+.section__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+/* Section header: eyebrow, H2, intro (all 720px wide on desktop) */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--stack-md);
+}
+
+.section-header__title {
+  max-width: var(--header-w);
+  color: var(--c-text-primary);
+}
+
+.section-header__intro {
+  max-width: var(--header-w);
+  color: var(--c-text-body);
+}
+
+/* Label/Eyebrow + 80px pink accent line */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: var(--c-text-label);
+  white-space: nowrap;
+}
+
+.eyebrow::after {
+  content: "";
+  flex-shrink: 0;
+  width: 80px;
+  height: 2px;
+  background-color: var(--c-brand-pink);
 }
 
 .visually-hidden {
@@ -732,7 +782,182 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   9. Responsive layout
+   9. Process (Figma: Final / Sections › Process + Process Stage)
+   -------------------------------------------------------------------------- */
+
+/* 4 columns → 2×2 (tablet) → 1 column (mobile); cards keep their own height */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px var(--stack-md);
+}
+
+.stage {
+  --stage-ink: var(--c-icon-stroke);
+  --stage-ease: 600ms ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: transparent;
+  transition: background-color var(--stage-ease);
+}
+
+.stage__label {
+  color: var(--c-text-label);
+  white-space: nowrap;
+  transition: color var(--stage-ease);
+}
+
+.stage__name {
+  color: var(--c-text-heading);
+  transition: color var(--stage-ease);
+}
+
+.stage__text {
+  color: var(--c-text-body);
+  transition: color var(--stage-ease);
+}
+
+/* Icon: 80×80; "ink" strokes follow the theme, petals keep Figma's blues */
+.stage__icon {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.stage__icon path,
+.stage__icon circle {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: d var(--stage-ease), opacity var(--stage-ease), fill-opacity var(--stage-ease), stroke var(--stage-ease), fill var(--stage-ease);
+}
+
+.stage__icon .ink {
+  fill: none;
+  stroke: var(--stage-ink);
+  stroke-width: 1.25;
+}
+
+.stage__icon .petal {
+  fill: #5BB8F5;
+  fill-opacity: 0.32;
+  stroke: #2F86D6;
+  stroke-width: 1;
+}
+
+.stage__icon .grow {
+  opacity: var(--o, 1);
+}
+
+.stage__icon .dots {
+  fill: var(--stage-ink);
+  opacity: 0;
+}
+
+.stage__icon .dots--on {
+  opacity: 1;
+}
+
+/* The "active" copy is only used where CSS path morphing isn't supported */
+.stage__icon-active {
+  opacity: 0;
+  transition: opacity var(--stage-ease);
+}
+
+.stage__arrow {
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--stage-ink);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.35;
+  transition: opacity var(--stage-ease), stroke var(--stage-ease);
+}
+
+/* Hover / focus: card tints, text darkens, lily grows (600ms, gentle).
+   Hover colours are fixed in Figma, so they stay the same in dark mode
+   (where --c-hover-bg is pink). */
+.stage:hover,
+.stage:focus-within {
+  --stage-ink: #11485F;
+  background-color: var(--c-hover-bg);
+}
+
+.stage:hover .stage__label,
+.stage:focus-within .stage__label {
+  color: #0A1E28;
+}
+
+.stage:hover .stage__name,
+.stage:focus-within .stage__name {
+  color: #0E3A4D;
+}
+
+.stage:hover .stage__text,
+.stage:focus-within .stage__text {
+  color: #1E2F38;
+}
+
+.stage:hover .stage__arrow,
+.stage:focus-within .stage__arrow {
+  opacity: 1;
+}
+
+.stage:hover .petal,
+.stage:focus-within .petal {
+  fill-opacity: 0.62;
+}
+
+.stage:hover .grow,
+.stage:focus-within .grow,
+.stage:hover .stage__icon-rest .dots,
+.stage:focus-within .stage__icon-rest .dots {
+  opacity: 1;
+}
+
+/* Browsers that can morph paths: each path animates to its active shape */
+@supports (d: path("M0 0")) {
+  .stage:hover .stage__icon-rest [style*="--d"],
+  .stage:focus-within .stage__icon-rest [style*="--d"] {
+    d: var(--d);
+  }
+}
+
+/* Other browsers (e.g. Safari): cross-fade from the rest icon to the active one */
+@supports not (d: path("M0 0")) {
+  .stage__icon-rest {
+    transition: opacity var(--stage-ease);
+  }
+
+  .stage:hover .stage__icon-rest,
+  .stage:focus-within .stage__icon-rest {
+    opacity: 0;
+  }
+
+  .stage:hover .stage__icon-active,
+  .stage:focus-within .stage__icon-active {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1199px) {
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive layout
    -------------------------------------------------------------------------- */
 
 /* Tablet + mobile (≤ 1199px): nav links on the first row, theme toggle on the
@@ -776,7 +1001,7 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   10. Reduced motion: no scale/grow animations, instant state changes
+   11. Reduced motion: no scale/grow animations, instant state changes
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
