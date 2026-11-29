@@ -414,19 +414,14 @@ html.theme-transition *::after {
 
 /* Theme toggle: pill with a highlight that slides to the selected option */
 .theme-toggle {
-  --toggle-border: color-mix(in srgb, var(--c-text-heading) 30%, transparent);
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2px;
   padding: 4px;
-  border: 1px solid var(--toggle-border);
+  border: 1px solid var(--c-text-heading);
   border-radius: 999px;
   flex-shrink: 0;
-}
-
-[data-theme="dark"] .theme-toggle {
-  --toggle-border: var(--c-text-heading);
 }
 
 .theme-toggle::before {
@@ -471,7 +466,273 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   7. Responsive layout
+   7. Shared: icons, primary button, underlined text link
+   -------------------------------------------------------------------------- */
+
+/* Icons use the exported SVG as a mask, so they take the text colour.
+   The exported files are 28×28: a 24px icon with 2px padding. In a slot of
+   size S the file is drawn at S × 28/24 and pulled back by the padding. */
+.icon {
+  --icon-size: 24px;
+  flex-shrink: 0;
+  display: inline-block;
+  width: calc(var(--icon-size) * 28 / 24);
+  height: calc(var(--icon-size) * 28 / 24);
+  margin: calc(var(--icon-size) * -2 / 24);
+  background-color: currentColor;
+  -webkit-mask: var(--icon-url) center / contain no-repeat;
+  mask: var(--icon-url) center / contain no-repeat;
+}
+
+.icon--arrow-right {
+  --icon-url: url("../images/icon-arrow-right.svg");
+}
+
+.icon--arrow-down {
+  --icon-url: url("../images/icon-arrow-down.svg");
+}
+
+/* Button / Primary: gradient pill (white in dark mode) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px 16px 30px;
+  border-radius: 999px;
+  color: var(--c-button-text);
+  background-image: var(--gradient-primary);
+  white-space: nowrap;
+  transition: transform 200ms ease, filter 200ms ease, box-shadow 200ms ease;
+}
+
+.btn-primary .icon {
+  --icon-size: 18px;
+}
+
+/* Hover / focus: slight lift + brightness (Dev Handoff › Interactions) */
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--c-brand-gradient-end) 70%, transparent);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Text link with a 2px pink underline 6px below the text */
+.link-underline {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+  color: var(--c-hero-headline);
+  white-space: nowrap;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--c-brand-pink);
+  transition: background-color 200ms ease;
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  background-color: var(--c-brand-pink-strong);
+}
+
+/* --------------------------------------------------------------------------
+   8. Hero (Figma: Final / Hero)
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background = the Figma layers, rebuilt with the exact values:
+   base colour › blurred photo › veil (left to right) › bottom fade */
+.hero__bg {
+  --hero-base: #FCFAF9;
+  --hero-photo-opacity: 0.4;
+  --hero-photo-filter: blur(10px) brightness(1.3) contrast(1.2);
+  --hero-veil: linear-gradient(90deg, rgba(252, 250, 249, 0.82) 0%, rgba(252, 250, 249, 0.5) 50%, rgba(252, 250, 249, 0.25) 100%);
+  --hero-fade: linear-gradient(180deg, rgba(249, 249, 249, 0) 0%, rgba(249, 249, 249, 0.9) 100%);
+  --hero-fade-h: 120px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--hero-base);
+}
+
+[data-theme="dark"] .hero__bg {
+  --hero-base: #0A171C;
+  --hero-photo-opacity: 0.5;
+  --hero-photo-filter: blur(10px) brightness(1.3);
+  --hero-veil: linear-gradient(90deg, rgba(10, 23, 28, 0.72) 0%, rgba(10, 23, 28, 0.4) 50%, rgba(10, 23, 28, 0.2) 100%);
+  --hero-fade: linear-gradient(180deg, rgba(10, 23, 28, 0) 0%, rgba(10, 23, 28, 0.7) 55%, #0A171C 100%);
+  --hero-fade-h: 260px;
+}
+
+/* "Soft background (new photo, blurred)": 100px larger on every side.
+   Opacity/filter are calibrated against Figma's renders of the final frames
+   (Figma also applies image adjustments that don't show up as CSS). */
+.hero__photo {
+  position: absolute;
+  inset: -100px;
+  background: url("../images/hero-photo.jpg") center / cover no-repeat;
+  filter: var(--hero-photo-filter);
+  opacity: var(--hero-photo-opacity);
+}
+
+.hero__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    var(--hero-fade) left bottom / 100% var(--hero-fade-h) no-repeat,
+    var(--hero-veil);
+}
+
+.hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hero-gap);
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: calc(var(--header-h) + var(--hero-pad-top)) var(--hero-pad-right) var(--hero-pad-bottom) var(--page-pad-x);
+}
+
+.hero__row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--hero-row-gap);
+  /* Figma keeps 182px free right of the flower at 1440; shrinks on smaller screens */
+  padding-right: clamp(0px, calc(100vw - 1258px), var(--hero-flower-pad));
+}
+
+.hero__intro {
+  flex: 0 1 var(--hero-intro-w);
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--hero-intro-gap);
+}
+
+/* Eyebrow + 120px pink accent line */
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--hero-eyebrow-gap);
+  color: var(--c-text-label);
+  white-space: nowrap;
+}
+
+.hero__eyebrow::after {
+  content: "";
+  flex-shrink: 0;
+  width: 120px;
+  height: 2px;
+  background-color: var(--c-brand-pink);
+}
+
+.hero__name {
+  color: var(--c-text-primary);
+}
+
+.hero__slogan {
+  color: var(--c-hero-headline);
+}
+
+.hero__text {
+  color: var(--c-hero-intro);
+}
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px var(--hero-cta-gap);
+  padding-top: 16px;
+}
+
+/* Figma: the "About me" text sits on the button's text line, underline 6px below */
+.hero__ctas .link-underline {
+  color: var(--c-hero-headline);
+}
+
+/* Flower art: the exported SVG is 452×721 = Figma's 448×717 art + 2px padding */
+.hero__flower {
+  flex: none;
+  width: var(--hero-flower-w);
+  height: var(--hero-flower-art-h);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero__flower-art {
+  position: relative;
+  width: var(--hero-flower-art-w);
+  height: var(--hero-flower-art-h);
+}
+
+.hero__flower-art img {
+  position: absolute;
+  left: calc(-2 / 448 * 100%);
+  top: calc(-2 / 717 * 100%);
+  width: calc(452 / 448 * 100%);
+  height: calc(721 / 717 * 100%);
+  max-width: none;
+}
+
+/* Scroll arrow (32px) → Process section */
+.hero__scroll {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--c-text-primary);
+  transition: transform 300ms ease;
+}
+
+.hero__scroll .icon {
+  --icon-size: 32px;
+}
+
+.hero__scroll:hover,
+.hero__scroll:focus-visible {
+  transform: translateY(4px);
+}
+
+/* Tablet + mobile: flower stacks under the text, centred */
+@media (max-width: 1199px) {
+  .hero__row {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  .hero__intro {
+    flex: 0 1 var(--hero-intro-w);
+    min-width: 0;
+  }
+
+  .hero__flower {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive layout
    -------------------------------------------------------------------------- */
 
 /* Tablet + mobile (≤ 1199px): nav links on the first row, theme toggle on the
@@ -515,7 +776,7 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   8. Reduced motion: no scale/grow animations, instant state changes
+   10. Reduced motion: no scale/grow animations, instant state changes
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
