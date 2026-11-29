@@ -744,6 +744,45 @@ html.theme-transition *::after {
   max-width: none;
 }
 
+/* "Alive" flower: a gentle sway as if in a light breeze. It pivots on the
+   base of the stem (240, 719 in the SVG), so it stays rooted to the ground.
+   Two slow sways with different lengths are combined, so the movement never
+   looks like a mechanical loop. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__flower-art {
+    transform-origin: 53.1% 100%;
+    animation: flower-sway 7s ease-in-out infinite;
+  }
+
+  .hero__flower-art img {
+    transform-origin: 53.1% 99.7%;
+    animation: flower-flutter 4.3s ease-in-out infinite;
+  }
+}
+
+@keyframes flower-sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes flower-flutter {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(0.7deg);
+  }
+  65% {
+    transform: rotate(-0.5deg);
+  }
+}
+
 /* Scroll arrow (32px) → Process section */
 .hero__scroll {
   display: grid;
