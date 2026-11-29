@@ -99,9 +99,18 @@
           </div>
 
           <div class="hero__flower" aria-hidden="true">
+            <!-- The flower is split into two layers (made from flower-hero-*.svg):
+                 the stem + leaves sway from the ground, the head follows a moment
+                 later and tilts a little further, like a brush in the wind. -->
             <div class="hero__flower-art">
-              <img class="only-light" src="images/flower-hero-light.svg" width="452" height="721" alt="">
-              <img class="only-dark" src="images/flower-hero-dark.svg" width="452" height="721" alt="">
+              <div class="flower only-light">
+                <img class="flower__stem" src="images/flower-hero-light-stem.svg" width="452" height="721" alt="">
+                <img class="flower__head" src="images/flower-hero-light-head.svg" width="452" height="721" alt="">
+              </div>
+              <div class="flower only-dark">
+                <img class="flower__stem" src="images/flower-hero-dark-stem.svg" width="452" height="721" alt="">
+                <img class="flower__head" src="images/flower-hero-dark-head.svg" width="452" height="721" alt="">
+              </div>
             </div>
           </div>
         </div>
