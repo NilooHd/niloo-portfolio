@@ -1299,14 +1299,7 @@ html.theme-transition *::after {
   white-space: nowrap;
 }
 
-.about__ctas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 32px;
-}
-
-/* Compact primary button (Download CV, Send an email): 28px left, 26px right */
+/* Compact primary button (Send an email): 28px left, 26px right */
 .btn-primary--compact {
   padding: 16px 26px 16px 28px;
 }

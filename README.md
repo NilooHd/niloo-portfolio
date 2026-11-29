@@ -13,7 +13,7 @@ The only JavaScript is the Light/Dark theme toggle.
 | `css/styles.css` | All styles, in sections that follow the Figma components |
 | `js/main.js` | Light/Dark toggle (remembers the choice, follows the system on the first visit) |
 | `images/` | Logo, flowers, icons, hero photo, grain textures, favicons, link-preview image |
-| `files/cv-niloofar-haddadi.pdf` | CV used by the "Download CV" and "See my CV" buttons |
+| `files/cv-niloofar-haddadi.pdf` | CV used by the "See my CV" button (Contact) |
 | `PLAN.md` | The build plan and decisions |
 
 ## Adding your images
