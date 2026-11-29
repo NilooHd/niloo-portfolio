@@ -1476,8 +1476,11 @@ html.theme-transition *::after {
     --header-h: 134px;
   }
 
-  .nav-list {
+  .site-header__links > nav {
     flex-basis: 100%;
+  }
+
+  .nav-list {
     justify-content: flex-end;
   }
 }
@@ -1498,14 +1501,49 @@ html.theme-transition *::after {
     gap: 12px;
   }
 
-  /* Bigger touch targets for the nav links (44px tall) */
+  /* Bigger touch targets for the nav links (at least 44px tall) */
   .nav-link {
-    padding-block: 12px;
-    margin-block: -12px;
+    padding: 13px 2px;
+    margin: -13px -2px;
   }
 
   .nav-link::after {
-    bottom: 6px;
+    bottom: 7px;
+  }
+
+  /* Theme toggle options: 44px tall tap area */
+  .theme-toggle__option::after {
+    inset: -8px -1px;
+  }
+
+  /* Text links and the scroll arrow: invisible 44px tap area around them
+     (the visible underline and arrow stay exactly as designed) */
+  .link-underline::before,
+  .project__link::before,
+  .hero__scroll::before {
+    content: "";
+    position: absolute;
+    inset: -9px -4px;
+  }
+
+  .project__link,
+  .hero__scroll {
+    position: relative;
+  }
+
+  .hero__scroll::before {
+    inset: -7px;
+  }
+
+  /* Hero eyebrow on very narrow phones (< 390px): the 120px accent line
+     shrinks instead of running off the screen */
+  .hero__eyebrow {
+    max-width: 100%;
+  }
+
+  .hero__eyebrow::after {
+    flex-shrink: 1;
+    min-width: 24px;
   }
 }
 
