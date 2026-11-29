@@ -1306,13 +1306,167 @@ html.theme-transition *::after {
   gap: 16px 32px;
 }
 
-/* Text-only primary button (Download CV): 28px left, 26px right */
+/* Compact primary button (Download CV, Send an email): 28px left, 26px right */
 .btn-primary--compact {
   padding: 16px 26px 16px 28px;
 }
 
 /* --------------------------------------------------------------------------
-   12. Responsive layout
+   12. Contact + footer (Figma: Final / Sections › Contact)
+   In Figma the footer bar sits in the same frame as Contact; here it is a
+   separate <footer>, spaced so the result is identical (gap 156px).
+   -------------------------------------------------------------------------- */
+.contact {
+  --contact-band: #F1E3E1;
+  --contact-band-bottom: 70px;
+  overflow: clip;
+  padding-bottom: 120px;
+}
+
+[data-theme="dark"] .contact {
+  --contact-band: #14303A;
+}
+
+/* Soft colour band behind the text, blurred top and bottom edges
+   (Figma: "Band", 74px from the top, 80px wider than the page each side) */
+.contact::before {
+  content: "";
+  position: absolute;
+  top: 74px;
+  bottom: var(--contact-band-bottom);
+  left: -80px;
+  right: -80px;
+  background-color: var(--contact-band);
+  filter: blur(20px);
+}
+
+.contact__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--stack-lg);
+  text-align: center;
+}
+
+.contact__title {
+  width: 100%;
+  color: var(--c-text-primary);
+}
+
+.contact__intro {
+  max-width: var(--header-w);
+  color: var(--c-text-body);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.btn-arrow {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Button / Secondary: 1px outline in the text colour */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 26px 16px 28px;
+  border: 1px solid var(--c-text-primary);
+  border-radius: 999px;
+  color: var(--c-text-primary);
+  white-space: nowrap;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+/* Same gentle lift as the primary button, with a faint fill */
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  transform: translateY(-1px);
+  background-color: color-mix(in srgb, var(--c-text-primary) 6%, transparent);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* Footer: divider, copyright, Back to top */
+.site-footer {
+  padding: 36px 0 48px;
+  background: var(--c-bg-page) url("../images/texture-light.png") repeat;
+}
+
+[data-theme="dark"] .site-footer {
+  background-image: url("../images/texture-dark.png");
+}
+
+.site-footer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--c-line);
+}
+
+.site-footer__copy {
+  color: var(--c-text-muted);
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-text-primary);
+  white-space: nowrap;
+}
+
+.back-to-top svg {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 200ms ease;
+}
+
+.back-to-top:hover svg,
+.back-to-top:focus-visible svg {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  /* Band bottom = 200px above the frame bottom minus the taller mobile footer */
+  .contact {
+    --contact-band-bottom: 47px;
+  }
+
+  /* Mobile footer: copyright and Back to top on separate rows */
+  .site-footer__bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* 44px touch target without changing the look */
+  .back-to-top {
+    padding-block: 15px;
+    margin-block: -15px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive layout
    -------------------------------------------------------------------------- */
 
 /* Tablet + mobile (≤ 1199px): nav links on the first row, theme toggle on the
@@ -1356,7 +1510,7 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   13. Reduced motion: no scale/grow animations, instant state changes
+   14. Reduced motion: no scale/grow animations, instant state changes
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
