@@ -41,7 +41,7 @@ placeholder automatically, with no code changes:
 | Work › Landing Page | `images/project-4.jpg` | same |
 | Work › Website Redesign | `images/project-5.jpg` | same |
 | Work › For fun | `images/project-6.jpg` | same |
-| About › Portrait | `images/portrait.jpg` | portrait, about 920 × 1120 px |
+| About › Portrait | `images/portrait.jpg` (added) | portrait, about 920 × 1120 px |
 
 Until a file is added, the browser console shows a "404" for it. That is expected and
 visitors don't see it.
