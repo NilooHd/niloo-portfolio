@@ -1368,19 +1368,41 @@ html.theme-transition *::after {
   background-repeat: no-repeat;
 }
 
-/* Lily: Figma box is 35% × 46% of the portrait at its bottom-left
-   (left -2.8%, bottom 0). Rest: scaled to 12% and invisible. */
+/* Light, transparent blue cover over the photo, in the flower's colours,
+   so the portrait matches the rest of the page */
+.portrait__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(165deg, rgba(91, 184, 245, 0.32) 0%, rgba(154, 168, 234, 0.3) 55%, rgba(31, 107, 176, 0.38) 100%);
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .portrait__image::after {
+  background-image: linear-gradient(165deg, rgba(91, 184, 245, 0.4) 0%, rgba(154, 168, 234, 0.36) 55%, rgba(19, 42, 51, 0.55) 100%);
+}
+
+/* Lily: grows up from the bottom centre of the portrait (changed from
+   Figma's bottom-left so it stands out in front of the photo).
+   Rest: scaled to 12% and invisible. */
 .portrait__lily {
   position: absolute;
-  left: -2.8%;
-  right: 67.76%;
-  top: 53.93%;
+  left: 28%;
   bottom: 0;
+  width: 44%;
+  aspect-ratio: 162 / 258;
   opacity: 0;
   transform: scale(0.12);
   transform-origin: bottom center;
   transition: transform var(--portrait-ease), opacity var(--portrait-ease);
   pointer-events: none;
+  /* Richer colours and a soft blue halo so the see-through petals stand
+     out in front of the photo */
+  filter: saturate(1.6) contrast(1.15) drop-shadow(0 0 6px rgba(31, 107, 176, 0.45)) drop-shadow(0 8px 22px rgba(17, 72, 95, 0.35));
+}
+
+[data-theme="dark"] .portrait__lily {
+  filter: saturate(1.3) drop-shadow(0 0 10px rgba(91, 184, 245, 0.7)) drop-shadow(0 8px 22px rgba(0, 0, 0, 0.5));
 }
 
 /* The exported SVG is 166×262 = the 162×258 art + 2px padding */
