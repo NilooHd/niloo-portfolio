@@ -1137,6 +1137,7 @@ html.theme-transition *::after {
 /* Cover: 420px tall (260 on mobile), radius 24, tinted placeholder */
 .project__cover {
   position: relative;
+  display: block; /* also when the cover is a link to a case study */
   width: 100%;
   height: var(--work-cover-h);
   border-radius: 24px;
@@ -1725,7 +1726,302 @@ html.theme-transition *::after {
 
 
 /* --------------------------------------------------------------------------
-   14. Responsive layout
+   14. Case study page (Figma: Final / Case Study + Final / Case Top Bar)
+   bloomories.html. Same tokens as the home page; every section has the
+   page padding and 64px (40px mobile) space below it.
+   -------------------------------------------------------------------------- */
+.case-page {
+  --case-hero-h: 620px;
+  --case-wide-h: 480px;
+  --case-grid-h: 380px;
+  background: var(--c-bg-page) url("../images/texture-light.png") repeat;
+}
+
+[data-theme="dark"] .case-page {
+  background-image: url("../images/texture-dark.png");
+}
+
+/* Top bar: logo, Light/Dark toggle and Close, in one row (92px) */
+.case-topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 92px;
+  padding-top: var(--nav-pad-top);
+  padding-bottom: var(--nav-pad-bottom);
+}
+
+.case-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-link-gap);
+}
+
+.case-close {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--c-brand-blue);
+  white-space: nowrap;
+}
+
+.case-close svg {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition: transform 300ms ease;
+}
+
+.case-close:hover svg,
+.case-close:focus-visible svg {
+  transform: rotate(90deg);
+}
+
+/* Bigger tap area (44px) without changing the look */
+.case-close::before {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
+
+.case-section {
+  padding-bottom: var(--section-gap);
+}
+
+/* Header: eyebrow, title, tagline sit tight together, the hero image right below */
+.case-header {
+  padding-top: var(--hero-pad-top);
+}
+
+.case-header__titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.case-header__title {
+  color: var(--c-text-primary);
+}
+
+.case-header__tagline {
+  max-width: var(--header-w);
+  color: var(--c-text-body);
+}
+
+/* Heading (360px) on the left, text (640px) on the right; stacks when narrow */
+.case-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: var(--section-gap);
+}
+
+.case-row__heading {
+  flex: 0 0 360px;
+  max-width: 100%;
+  color: var(--c-text-primary);
+}
+
+.case-row__text {
+  flex: 0 1 var(--about-text-w);
+  min-width: 0;
+  color: var(--c-text-body);
+}
+
+/* Project info: Team, Role, Tools, Year */
+.case-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 24px;
+}
+
+.case-info__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 136px;
+}
+
+.case-info dt {
+  color: var(--c-text-label);
+}
+
+.case-info dd {
+  color: var(--c-text-primary);
+}
+
+/* Image slots (Figma: Final / Image Placeholder): radius 24, tint, lily +
+   label. A real image (images/bloomories-*.jpg) covers the placeholder as
+   soon as the file exists. */
+.case-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: var(--c-bg-tint);
+}
+
+.case-image--hero {
+  height: var(--case-hero-h);
+}
+
+.case-image--wide {
+  height: var(--case-wide-h);
+}
+
+.case-image--grid {
+  height: var(--case-grid-h);
+}
+
+.case-image__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.case-image__lily .ink {
+  fill: none;
+  stroke: var(--c-icon-stroke);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.case-image__lily .petal {
+  fill: #5BB8F5;
+  fill-opacity: 0.32;
+  stroke: #2F86D6;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/* In dark mode the placeholder lily is dimmed, as on the project cards */
+[data-theme="dark"] .case-image__lily {
+  opacity: 0.55;
+}
+
+.case-image__label {
+  color: var(--c-text-muted);
+  white-space: nowrap;
+}
+
+.case-image__img {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Gallery: 2 columns of 598 × 380 under the banner (1 column on mobile) */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap-x);
+}
+
+/* Previous / Next project: text + arrow with a full pink underline */
+.case-nav__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* The row is 100px tall in Figma, including the space below it */
+  min-height: calc(100px - var(--section-gap));
+}
+
+.case-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  color: var(--c-text-primary);
+  white-space: nowrap;
+}
+
+.case-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--c-brand-pink);
+  transition: background-color 200ms ease;
+}
+
+.case-nav__link:hover::after,
+.case-nav__link:focus-visible::after {
+  background-color: var(--c-brand-pink-strong);
+}
+
+.case-nav__arrow {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Footer on the case page: the divider follows the project links directly */
+.site-footer--case {
+  padding-top: 0;
+  background: none;
+}
+
+@media (max-width: 768px) {
+  .case-page {
+    --case-hero-h: 260px;
+    --case-wide-h: 220px;
+    --case-grid-h: 240px;
+  }
+
+  .case-row__heading {
+    flex-basis: 100%;
+  }
+
+  .case-row__text {
+    flex-basis: 100%;
+  }
+
+  .case-info__item {
+    width: 150px;
+  }
+
+  .case-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Eyebrows on narrow phones: the accent line shrinks instead of overflowing */
+  .eyebrow {
+    max-width: 100%;
+  }
+
+  .eyebrow::after {
+    flex-shrink: 1;
+    min-width: 24px;
+  }
+
+  .case-nav__link::before {
+    content: "";
+    position: absolute;
+    inset: -10px -4px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. Responsive layout
    -------------------------------------------------------------------------- */
 
 /* Tablet + mobile (≤ 1199px): nav links on the first row, theme toggle on the
@@ -1807,7 +2103,7 @@ html.theme-transition *::after {
 }
 
 /* --------------------------------------------------------------------------
-   15. Reduced motion: no scale/grow animations, instant state changes
+   16. Reduced motion: no scale/grow animations, instant state changes
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,

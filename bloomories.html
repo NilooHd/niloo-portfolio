@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloomories · Case study · Niloofar Haddadi</title>
+  <meta name="description" content="Bloomories: a garden of happy memories. A concept app where every saved moment grows into its own flower. UX/UI case study by Niloofar Haddadi.">
+  <meta name="author" content="Niloofar Haddadi">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F9F9F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A171C" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph (link previews) -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bloomories · Case study · Niloofar Haddadi">
+  <meta property="og:description" content="A garden of happy memories - a concept app where every saved moment grows into its own flower.">
+  <meta property="og:url" content="https://niloohd.github.io/niloo-portfolio/bloomories.html">
+  <meta property="og:image" content="https://niloohd.github.io/niloo-portfolio/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://niloohd.github.io/niloo-portfolio/bloomories.html">
+
+  <!-- Favicons -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/favicon-180.png">
+
+  <!-- Theme: set before first paint so the page never flashes the wrong theme -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      // Lets CSS hide "bloom in on scroll" elements until js/main.js reveals them
+      if ("IntersectionObserver" in window) document.documentElement.classList.add("js-reveal");
+    })();
+  </script>
+
+  <!-- Fonts: Raleway 100/300/800, Figtree 400/500/600 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Raleway:wght@100;300;800&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Final / Case Top Bar: logo, Light/Dark toggle, Close (back to home) -->
+  <header class="case-topbar" id="top">
+    <div class="container case-topbar__inner">
+      <a class="logo" href="index.html" aria-label="Niloo, home">
+        <img class="only-light" src="images/logo-light.svg" width="107" height="49" alt="">
+        <img class="only-dark" src="images/logo-dark.svg" width="107" height="49" alt="">
+      </a>
+
+      <div class="case-topbar__actions">
+        <div class="theme-toggle" role="group" aria-label="Colour theme">
+          <button class="theme-toggle__option theme-toggle__option--light t-small" type="button" data-theme-option="light" aria-pressed="true">Light<span class="visually-hidden"> mode</span></button>
+          <button class="theme-toggle__option theme-toggle__option--dark t-small" type="button" data-theme-option="dark" aria-pressed="false">Dark<span class="visually-hidden"> mode</span></button>
+        </div>
+        <a class="case-close t-label" href="index.html#work">
+          Close<span class="visually-hidden"> case study, back to the portfolio</span>
+          <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3.5 3.5L14.5 14.5M14.5 3.5L3.5 14.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <!-- Header: eyebrow, title, tagline, hero image -->
+    <section class="case-section case-header" aria-labelledby="case-title">
+      <div class="container">
+        <div class="case-header__titles">
+          <p class="eyebrow t-eyebrow">Case study · UX/UI design</p>
+          <h1 id="case-title" class="case-header__title t-display-name">Bloomories</h1>
+          <p class="case-header__tagline t-body-l">A garden of happy memories - a concept app where every saved moment grows into its own flower.</p>
+        </div>
+        <!-- Put images/bloomories-hero.jpg in the images folder and it replaces this placeholder -->
+        <figure class="case-image case-image--hero" data-reveal>
+          <div class="case-image__placeholder" aria-hidden="true">
+            <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+              <path class="ink" d="M36 66V43.5"/>
+              <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+            </svg>
+            <span class="case-image__label t-caption">Hero image</span>
+          </div>
+          <div class="case-image__img" role="img" aria-label="Bloomories: hero image" style="background-image: url('images/bloomories-hero.jpg')"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Brief -->
+    <section class="case-section" aria-labelledby="brief-title">
+      <div class="container case-row" data-reveal>
+        <h2 id="brief-title" class="case-row__heading t-h2">Brief</h2>
+        <div class="case-row__text">
+          <p class="t-body-l">Bloomories is a concept app for saving happy memories. The challenge was to turn something personal and emotional into a calm, playful experience - a place people want to come back to, especially on hard days.</p>
+          <dl class="case-info">
+            <div class="case-info__item">
+              <dt class="t-caption">Team</dt>
+              <dd class="t-body">Niloofar Haddadi</dd>
+            </div>
+            <div class="case-info__item">
+              <dt class="t-caption">Role</dt>
+              <dd class="t-body">UX/UI design, Prototyping</dd>
+            </div>
+            <div class="case-info__item">
+              <dt class="t-caption">Tools</dt>
+              <dd class="t-body">Figma, Claude, HTML/CSS/JS</dd>
+            </div>
+            <div class="case-info__item">
+              <dt class="t-caption">Year</dt>
+              <dd class="t-body">2026</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image wide -->
+    <div class="case-section">
+      <div class="container">
+        <!-- Put images/bloomories-key-visual.jpg in the images folder and it replaces this placeholder -->
+        <figure class="case-image case-image--wide" data-reveal>
+          <div class="case-image__placeholder" aria-hidden="true">
+            <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+              <path class="ink" d="M36 66V43.5"/>
+              <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+            </svg>
+            <span class="case-image__label t-caption">Key visual / style guide</span>
+          </div>
+          <div class="case-image__img" role="img" aria-label="Bloomories: key visual / style guide" style="background-image: url('images/bloomories-key-visual.jpg')"></div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Solution -->
+    <section class="case-section" aria-labelledby="solution-title">
+      <div class="container case-row" data-reveal>
+        <h2 id="solution-title" class="case-row__heading t-h2">Solution</h2>
+        <div class="case-row__text">
+          <p class="t-body-l">Bloomories is designed to support emotional wellbeing by making it easy to return to good moments. Every saved memory grows into its own flower in a 3D garden, shaped by the feeling, the season and the people who were there. Flowers you haven’t visited for a while slowly lose their colour and start to wilt - a gentle nudge to come back, revisit your happy memories and lift your mood. On heavy days, the “I need a moment” mode picks memories for how you feel and guides a one-minute relive.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery: section banner + 2-column grid -->
+    <section class="case-section" aria-label="Bloomories screens and design details">
+      <div class="container">
+        <!-- Put images/bloomories-banner.jpg in the images folder and it replaces this placeholder -->
+        <figure class="case-image case-image--wide" data-reveal>
+          <div class="case-image__placeholder" aria-hidden="true">
+            <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+              <path class="ink" d="M36 66V43.5"/>
+              <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+            </svg>
+            <span class="case-image__label t-caption">Section banner</span>
+          </div>
+          <div class="case-image__img" role="img" aria-label="Bloomories: section banner" style="background-image: url('images/bloomories-banner.jpg')"></div>
+        </figure>
+        <div class="case-grid">
+          <!-- Put images/bloomories-garden.jpg in the images folder and it replaces this placeholder -->
+          <figure class="case-image case-image--grid" data-reveal>
+            <div class="case-image__placeholder" aria-hidden="true">
+              <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="case-image__label t-caption">Garden</span>
+            </div>
+            <div class="case-image__img" role="img" aria-label="Bloomories: garden" style="background-image: url('images/bloomories-garden.jpg')"></div>
+          </figure>
+          <!-- Put images/bloomories-plant-a-memory.jpg in the images folder and it replaces this placeholder -->
+          <figure class="case-image case-image--grid" data-reveal>
+            <div class="case-image__placeholder" aria-hidden="true">
+              <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="case-image__label t-caption">Plant a memory</span>
+            </div>
+            <div class="case-image__img" role="img" aria-label="Bloomories: plant a memory" style="background-image: url('images/bloomories-plant-a-memory.jpg')"></div>
+          </figure>
+          <!-- Put images/bloomories-memory-card.jpg in the images folder and it replaces this placeholder -->
+          <figure class="case-image case-image--grid" data-reveal>
+            <div class="case-image__placeholder" aria-hidden="true">
+              <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="case-image__label t-caption">Memory card</span>
+            </div>
+            <div class="case-image__img" role="img" aria-label="Bloomories: memory card" style="background-image: url('images/bloomories-memory-card.jpg')"></div>
+          </figure>
+          <!-- Put images/bloomories-i-need-a-moment.jpg in the images folder and it replaces this placeholder -->
+          <figure class="case-image case-image--grid" data-reveal>
+            <div class="case-image__placeholder" aria-hidden="true">
+              <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="case-image__label t-caption">I need a moment</span>
+            </div>
+            <div class="case-image__img" role="img" aria-label="Bloomories: i need a moment" style="background-image: url('images/bloomories-i-need-a-moment.jpg')"></div>
+          </figure>
+          <!-- Put images/bloomories-colours-and-feelings.jpg in the images folder and it replaces this placeholder -->
+          <figure class="case-image case-image--grid" data-reveal>
+            <div class="case-image__placeholder" aria-hidden="true">
+              <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="case-image__label t-caption">Colours &amp; feelings</span>
+            </div>
+            <div class="case-image__img" role="img" aria-label="Bloomories: colours &amp; feelings" style="background-image: url('images/bloomories-colours-and-feelings.jpg')"></div>
+          </figure>
+          <!-- Put images/bloomories-flower-types.jpg in the images folder and it replaces this placeholder -->
+          <figure class="case-image case-image--grid" data-reveal>
+            <div class="case-image__placeholder" aria-hidden="true">
+              <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="case-image__label t-caption">Flower types</span>
+            </div>
+            <div class="case-image__img" role="img" aria-label="Bloomories: flower types" style="background-image: url('images/bloomories-flower-types.jpg')"></div>
+          </figure>
+          <!-- Put images/bloomories-typography.jpg in the images folder and it replaces this placeholder -->
+          <figure class="case-image case-image--grid" data-reveal>
+            <div class="case-image__placeholder" aria-hidden="true">
+              <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="case-image__label t-caption">Typography</span>
+            </div>
+            <div class="case-image__img" role="img" aria-label="Bloomories: typography" style="background-image: url('images/bloomories-typography.jpg')"></div>
+          </figure>
+          <!-- Put images/bloomories-icons.jpg in the images folder and it replaces this placeholder -->
+          <figure class="case-image case-image--grid" data-reveal>
+            <div class="case-image__placeholder" aria-hidden="true">
+              <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="case-image__label t-caption">Icons</span>
+            </div>
+            <div class="case-image__img" role="img" aria-label="Bloomories: icons" style="background-image: url('images/bloomories-icons.jpg')"></div>
+          </figure>
+          <!-- Put images/bloomories-user-flow.jpg in the images folder and it replaces this placeholder -->
+          <figure class="case-image case-image--grid" data-reveal>
+            <div class="case-image__placeholder" aria-hidden="true">
+              <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="case-image__label t-caption">User flow</span>
+            </div>
+            <div class="case-image__img" role="img" aria-label="Bloomories: user flow" style="background-image: url('images/bloomories-user-flow.jpg')"></div>
+          </figure>
+          <!-- Put images/bloomories-prototype-detail.jpg in the images folder and it replaces this placeholder -->
+          <figure class="case-image case-image--grid" data-reveal>
+            <div class="case-image__placeholder" aria-hidden="true">
+              <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+                <path class="ink" d="M36 66V43.5"/>
+                <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+                <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+              </svg>
+              <span class="case-image__label t-caption">Prototype detail</span>
+            </div>
+            <div class="case-image__img" role="img" aria-label="Bloomories: prototype detail" style="background-image: url('images/bloomories-prototype-detail.jpg')"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process and learnings -->
+    <section class="case-section" aria-labelledby="process-title">
+      <div class="container case-row" data-reveal>
+        <h2 id="process-title" class="case-row__heading t-h2">Process and learnings</h2>
+        <div class="case-row__text">
+          <p class="t-body-l">I started with research into what makes memories comforting, then sketched flows for planting, revisiting and comfort mode. Testing the prototype showed that fewer choices and gentle motion made the experience feel safer and more personal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image wide 2 -->
+    <div class="case-section">
+      <div class="container">
+        <!-- Put images/bloomories-process.jpg in the images folder and it replaces this placeholder -->
+        <figure class="case-image case-image--wide" data-reveal>
+          <div class="case-image__placeholder" aria-hidden="true">
+            <svg class="case-image__lily" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">
+              <path class="ink" d="M36 66V43.5"/>
+              <path class="petal" d="M36 43.5C27.4558 40.299 19.8625 32.451 17.6664 24.2548C26.2106 27.4558 33.8038 35.3038 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C44.5442 40.299 52.1375 32.451 54.3336 24.2548C45.7894 27.4558 38.1962 35.3038 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C29.6174 38.5489 25.9172 29.6856 28.3979 21.0343C34.7804 25.9854 38.4807 34.8486 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C42.3825 38.5489 46.0828 29.6856 43.6021 21.0343C37.2196 25.9854 33.5193 34.8486 36 43.5Z"/>
+              <path class="petal" d="M36 43.5C31.95 38.1 31.95 28.65 36 21.9C40.05 28.65 40.05 38.1 36 43.5Z"/>
+            </svg>
+            <span class="case-image__label t-caption">Process collage / mockups</span>
+          </div>
+          <div class="case-image__img" role="img" aria-label="Bloomories: process collage / mockups" style="background-image: url('images/bloomories-process.jpg')"></div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Project navigation -->
+    <nav class="case-section case-nav" aria-label="Projects">
+      <div class="container case-nav__inner">
+        <a class="case-nav__link t-label" href="index.html#work"><svg class="case-nav__arrow" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 9H3M8 14L3 9L8 4"/></svg> Previous project</a>
+        <a class="case-nav__link t-label" href="index.html#work">Next project <svg class="case-nav__arrow" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 9H15M10 14L15 9L10 4"/></svg></a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer site-footer--case">
+    <div class="container">
+      <div class="site-footer__bar">
+        <p class="site-footer__copy t-footer">© 2026 Niloofar Haddadi - Designed with care</p>
+        <a class="back-to-top t-caption" href="#top">
+          Back to top
+          <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 11.6667V2.33333M10.8889 6.22222L7 2.33333L3.11111 6.22222"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

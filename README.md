@@ -20,7 +20,8 @@ Everything is turned off for visitors who choose "reduce motion" in their system
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page |
+| `index.html` | The home page |
+| `bloomories.html` | Bloomories case study (Figma: Case Study · Bloomories) |
 | `css/tokens.css` | Design tokens, copied unchanged from Figma › 05 Dev Handoff |
 | `css/styles.css` | All styles, in sections that follow the Figma components |
 | `js/main.js` | Light/Dark toggle (remembers the choice, follows the system on the first visit) and the living details |
@@ -45,6 +46,22 @@ placeholder automatically, with no code changes:
 
 Until a file is added, the browser console shows a "404" for it. That is expected and
 visitors don't see it.
+
+### Bloomories case study (`bloomories.html`)
+
+Opened from the first project card (its image and "View case study"). Same drop-in idea:
+
+| Slot | File |
+|---|---|
+| Hero image (wide, 1236 × 620) | `images/bloomories-hero.jpg` |
+| Key visual / style guide (1236 × 480) | `images/bloomories-key-visual.jpg` |
+| Section banner (1236 × 480) | `images/bloomories-banner.jpg` |
+| Garden, Plant a memory, Memory card, I need a moment (598 × 380) | `images/bloomories-garden.jpg`, `-plant-a-memory.jpg`, `-memory-card.jpg`, `-i-need-a-moment.jpg` |
+| Colours & feelings, Flower types, Typography, Icons (598 × 380) | `images/bloomories-colours-and-feelings.jpg`, `-flower-types.jpg`, `-typography.jpg`, `-icons.jpg` |
+| User flow, Prototype detail (598 × 380) | `images/bloomories-user-flow.jpg`, `-prototype-detail.jpg` |
+| Process collage / mockups (1236 × 480) | `images/bloomories-process.jpg` |
+
+Use about twice those sizes for sharp images on high-resolution screens.
 
 ## Still to do
 
