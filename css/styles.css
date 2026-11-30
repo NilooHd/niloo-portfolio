@@ -1812,6 +1812,23 @@ html.theme-transition *::after {
   color: var(--c-text-body);
 }
 
+/* Live prototype button (+ small note) under the tagline and in "Try it yourself" */
+.case-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: var(--stack-lg);
+}
+
+.case-header .case-try {
+  margin-bottom: var(--stack-lg);
+}
+
+.case-try__note {
+  color: var(--c-text-body);
+}
+
 /* Heading (360px) on the left, text (640px) on the right; stacks when narrow */
 .case-row {
   display: flex;
