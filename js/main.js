@@ -88,7 +88,12 @@
   if (reducedMotion) return;
 
   var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var COLORS = ["#5BB8F5", "#9AA8EA", "#F7A3A2"];
+  // Flat (2D) glowing circles in the flower's petal colours, no outlines
+  var GLASS = [
+    { fill: "91, 184, 245" }, // flower blue
+    { fill: "154, 168, 234" }, // lavender
+    { fill: "247, 163, 162" } // brand pink
+  ];
 
   /* ---------- Particles for the click bloom ---------- */
   var layer = null;
@@ -108,13 +113,22 @@
     return min + Math.random() * (max - min);
   }
 
-  // One round dot flying out from (x, y), drifting down and fading away.
-  function spawn(x, y, minSize, maxSize, opacity, spread, fall) {
-    if (live > 80) return; // keep it light, even on fast clicking
+  // One flat circle floating out from (x, y), twinkling and fading away.
+  // ring: a soft see-through glowing circle; spark: a tiny bright glowing dot
+  function spawn(x, y, kind, minSize, maxSize, spread, rise) {
+    if (live > 90) return; // keep it light, even on fast clicking
     var el = document.createElement("span");
     var size = random(minSize, maxSize);
+    var glass = GLASS[Math.floor(Math.random() * GLASS.length)];
     el.className = "fx-dot";
-    el.style.backgroundColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+    if (kind === "ring") {
+      // Soft see-through circle with a glow, no outline
+      el.style.backgroundColor = "rgba(" + glass.fill + ", 0.32)";
+      el.style.boxShadow = "0 0 10px 1px rgba(" + glass.fill + ", 0.6)";
+    } else {
+      el.style.backgroundColor = "rgba(" + glass.fill + ", 0.95)";
+      el.style.boxShadow = "0 0 6px 1px rgba(" + glass.fill + ", 0.85)";
+    }
     el.style.width = size + "px";
     el.style.height = size + "px";
     el.style.margin = -size / 2 + "px 0 0 " + -size / 2 + "px";
@@ -122,16 +136,22 @@
     live++;
 
     var angle = random(0, Math.PI * 2);
-    var distance = random(spread * 0.45, spread);
+    var distance = random(spread * 0.4, spread);
     var dx = Math.cos(angle) * distance;
     var dy = Math.sin(angle) * distance;
+    var at = function (f, lift, scale) {
+      return "translate(" + (x + dx * f) + "px, " + (y + dy * f - lift) + "px) scale(" + scale + ")";
+    };
+    // Bursts out, then floats gently upwards while it twinkles and fades
     var animation = el.animate(
       [
-        { transform: "translate(" + x + "px, " + y + "px) scale(0.3)", opacity: 0 },
-        { transform: "translate(" + (x + dx * 0.8) + "px, " + (y + dy * 0.8) + "px) scale(1)", opacity: opacity, offset: 0.35 },
-        { transform: "translate(" + (x + dx) + "px, " + (y + dy + fall) + "px) scale(0.8)", opacity: 0 }
+        { transform: at(0, 0, 0.2), opacity: 0 },
+        { transform: at(0.7, 0, 1), opacity: 1, offset: 0.25 },
+        { transform: at(0.85, rise * 0.4, 0.85), opacity: 0.35, offset: 0.45 },
+        { transform: at(0.95, rise * 0.7, 1), opacity: 0.9, offset: 0.65 },
+        { transform: at(1, rise, 0.6), opacity: 0 }
       ],
-      { duration: random(1000, 1500), easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" }
+      { duration: random(1300, 1900), delay: random(0, 140), easing: "cubic-bezier(0.25, 0.7, 0.35, 1)", fill: "backwards" }
     );
     animation.onfinish = function () {
       el.remove();
@@ -139,10 +159,10 @@
     };
   }
 
-  // A mix of soft bigger circles and small pollen dots
+  // A few see-through rings and tiny glowing sparks
   function burst(x, y) {
-    for (var i = 0; i < 7; i++) spawn(x, y, 7, 11, 0.6, 60, 26);
-    for (var j = 0; j < 6; j++) spawn(x, y, 3, 5.5, 0.95, 66, 16);
+    for (var i = 0; i < 6; i++) spawn(x, y, "ring", 9, 15, 58, 22);
+    for (var j = 0; j < 8; j++) spawn(x, y, "spark", 3, 5, 70, 34);
   }
 
   /* ---------- 1. Click bloom ---------- */
