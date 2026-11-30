@@ -1945,6 +1945,11 @@ html.theme-transition *::after {
   gap: var(--grid-gap-x);
 }
 
+/* Same space between the section banner and the grid as between grid cards */
+.case-image + .case-grid {
+  margin-top: var(--grid-gap-x);
+}
+
 /* Previous / Next project: text + arrow with a full pink underline */
 .case-nav__inner {
   display: flex;
