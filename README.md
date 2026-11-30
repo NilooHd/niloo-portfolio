@@ -49,7 +49,11 @@ visitors don't see it.
 
 ### Bloomories case study (`bloomories.html`)
 
-Opened from the first project card (its image and "View case study"). Same drop-in idea:
+Opened from the first project card (its image and "View case study"). All 14 images are in
+place: screens captured from the final Bloomories prototype (the dark "jungle" version) and
+arranged on its own background; the colour, flower-type, typography and icon boards use the
+prototype's own colours, flower types, fonts (Fraunces, DM Sans) and icons. To replace one,
+save a new file with the same name:
 
 | Slot | File |
 |---|---|
