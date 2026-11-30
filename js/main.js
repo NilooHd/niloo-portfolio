@@ -49,8 +49,6 @@
     }
     root.setAttribute("data-theme", theme);
     updateToggles(theme);
-    // Lets the "living details" below react (day/night bloom).
-    if (animate) document.dispatchEvent(new CustomEvent("themechange", { detail: theme }));
   }
 
   // Click on Light / Dark: switch, remember the choice.
@@ -78,10 +76,9 @@
 /* ==========================================================================
    Living details: small touches that make the page feel alive.
    All of them stay off for visitors who prefer reduced motion.
-     1. Click bloom: petals and pollen where you click
+     1. Click bloom: round petals and pollen dots where you click
      3. Bloom in on scroll (+ lily icons and portrait lily on touch screens)
      4. The hero flower leans away from the mouse (on top of its sway)
-     5. Day/night bloom: the flower closes and reopens when the theme changes
    (2. Pollen around the flower is CSS only, see .pollen in styles.css)
    ========================================================================== */
 (function () {
@@ -90,11 +87,10 @@
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducedMotion) return;
 
-  var root = document.documentElement;
   var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var COLORS = ["#5BB8F5", "#9AA8EA", "#F7A3A2"];
 
-  /* ---------- Particles (used by 1 and 5) ---------- */
+  /* ---------- Particles for the click bloom ---------- */
   var layer = null;
   var live = 0;
 
@@ -112,21 +108,16 @@
     return min + Math.random() * (max - min);
   }
 
-  // One petal or pollen dot flying out from (x, y) and fading away.
-  function spawn(x, y, isPetal, spread, fall) {
+  // One round dot flying out from (x, y), drifting down and fading away.
+  function spawn(x, y, minSize, maxSize, opacity, spread, fall) {
     if (live > 80) return; // keep it light, even on fast clicking
     var el = document.createElement("span");
-    var color = COLORS[Math.floor(Math.random() * COLORS.length)];
-    el.className = isPetal ? "fx-petal" : "fx-dot";
-    el.style.backgroundColor = color;
-    if (isPetal) {
-      el.style.opacity = "0.7";
-    } else {
-      var size = random(3, 5.5);
-      el.style.width = size + "px";
-      el.style.height = size + "px";
-      el.style.margin = -size / 2 + "px 0 0 " + -size / 2 + "px";
-    }
+    var size = random(minSize, maxSize);
+    el.className = "fx-dot";
+    el.style.backgroundColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+    el.style.width = size + "px";
+    el.style.height = size + "px";
+    el.style.margin = -size / 2 + "px 0 0 " + -size / 2 + "px";
     getLayer().appendChild(el);
     live++;
 
@@ -134,16 +125,11 @@
     var distance = random(spread * 0.45, spread);
     var dx = Math.cos(angle) * distance;
     var dy = Math.sin(angle) * distance;
-    var spin = random(-220, 220);
-    var start = "translate(" + x + "px, " + y + "px) rotate(" + (angle * 57.3 + 90) + "deg) scale(0.3)";
-    var mid = "translate(" + (x + dx * 0.8) + "px, " + (y + dy * 0.8) + "px) rotate(" + (angle * 57.3 + 90 + spin * 0.6) + "deg) scale(1)";
-    var end = "translate(" + (x + dx) + "px, " + (y + dy + fall) + "px) rotate(" + (angle * 57.3 + 90 + spin) + "deg) scale(0.8)";
-
     var animation = el.animate(
       [
-        { transform: start, opacity: 0 },
-        { transform: mid, opacity: isPetal ? 0.75 : 0.95, offset: 0.35 },
-        { transform: end, opacity: 0 }
+        { transform: "translate(" + x + "px, " + y + "px) scale(0.3)", opacity: 0 },
+        { transform: "translate(" + (x + dx * 0.8) + "px, " + (y + dy * 0.8) + "px) scale(1)", opacity: opacity, offset: 0.35 },
+        { transform: "translate(" + (x + dx) + "px, " + (y + dy + fall) + "px) scale(0.8)", opacity: 0 }
       ],
       { duration: random(1000, 1500), easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" }
     );
@@ -153,16 +139,17 @@
     };
   }
 
-  function burst(x, y, petals, dots, spread, fall) {
-    for (var i = 0; i < petals; i++) spawn(x, y, true, spread, fall);
-    for (var j = 0; j < dots; j++) spawn(x, y, false, spread * 1.1, fall * 0.6);
+  // A mix of soft bigger circles and small pollen dots
+  function burst(x, y) {
+    for (var i = 0; i < 7; i++) spawn(x, y, 7, 11, 0.6, 60, 26);
+    for (var j = 0; j < 6; j++) spawn(x, y, 3, 5.5, 0.95, 66, 16);
   }
 
   /* ---------- 1. Click bloom ---------- */
   document.addEventListener("click", function (event) {
     if (event.target.closest("a, button, input, textarea, select, label, summary, [role='button']")) return;
     if (event.detail === 0) return; // keyboard "click", no pointer position
-    burst(event.clientX, event.clientY, 7, 6, 60, 26);
+    burst(event.clientX, event.clientY);
   });
 
   /* ---------- 3. Bloom in on scroll ---------- */
@@ -245,34 +232,4 @@
       lean.style.setProperty("--lean", "0deg");
     });
   }
-
-  /* ---------- 5. Day/night bloom ---------- */
-  document.addEventListener("themechange", function (event) {
-    var blooms = document.querySelectorAll(".flower__bloom");
-    blooms.forEach(function (bloom) {
-      bloom.classList.remove("is-blooming");
-      void bloom.offsetWidth; // restart the animation
-      bloom.classList.add("is-blooming");
-    });
-
-    // A few sparkles around the head of the visible flower
-    var visible = Array.prototype.find.call(blooms, function (bloom) {
-      return bloom.offsetParent !== null;
-    });
-    if (!visible) return;
-    var box = visible.getBoundingClientRect();
-    if (box.bottom < 0 || box.top > window.innerHeight) return; // flower not on screen
-    var x = box.left + box.width * 0.5;
-    var y = box.top + box.height * 0.3;
-    setTimeout(function () {
-      burst(x, y, event.detail === "dark" ? 0 : 4, 10, box.width * 0.35, 10);
-    }, 500);
-  });
-
-  // Clean up after the last animation (in dark mode the glow runs longest)
-  document.addEventListener("animationend", function (event) {
-    if (!event.target.classList || !event.target.classList.contains("flower__bloom")) return;
-    var last = root.getAttribute("data-theme") === "dark" ? "flower-night-glow" : "flower-close-open";
-    if (event.animationName === last) event.target.classList.remove("is-blooming");
-  });
 })();

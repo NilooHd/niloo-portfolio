@@ -7,11 +7,11 @@ One-page portfolio for Niloofar Haddadi, built in semantic HTML and plain CSS fr
 
 - The hero flower sways like a brush in the wind (stem from the ground, head follows a moment later),
   and leans away from the mouse when it comes near.
-- Pollen floats up around the flower; it glows in dark mode.
-- Clicking empty space releases a few petals and pollen dots.
+- Pollen floats up around the flower; it glows in dark mode. (The fixed sparkle dots of the
+  original drawing were left out of the stem layer, so only moving pollen remains.)
+- Clicking empty space releases a few round petals and pollen dots.
 - Sections bloom in as you scroll; the lily icons grow once when they appear (on phones they stay
   grown, and the portrait lily appears by itself, since phones can't hover).
-- Switching Light/Dark makes the flower close and reopen (with a glow and sparkles at night).
 
 Everything is turned off for visitors who choose "reduce motion" in their system settings.
 `js/main.js` holds the theme toggle and these effects (the Dev Handoff planned JS for the toggle only).

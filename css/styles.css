@@ -774,43 +774,6 @@ html.theme-transition *::after {
   transition: transform 1.1s cubic-bezier(0.22, 0.7, 0.3, 1);
 }
 
-/* Holds the head so it can close and reopen (idea 5) without touching the
-   head's own sway. Pivot = where the head meets the stem. */
-.flower__bloom {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 33.89%;
-}
-
-/* Day/night bloom (idea 5): the head closes a little and opens again */
-.flower__bloom.is-blooming {
-  animation: flower-close-open 1.8s ease-in-out;
-}
-
-[data-theme="dark"] .flower__bloom.is-blooming {
-  animation: flower-close-open 1.8s ease-in-out, flower-night-glow 2.4s ease-out;
-}
-
-@keyframes flower-close-open {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(0.72, 0.9);
-  }
-}
-
-@keyframes flower-night-glow {
-  0%,
-  100% {
-    filter: none;
-  }
-  45% {
-    filter: drop-shadow(0 0 14px rgba(91, 184, 245, 0.75));
-  }
-}
-
 /* Pollen (idea 2): tiny dots rising and twinkling around the head */
 .pollen {
   position: absolute;
@@ -1672,8 +1635,8 @@ html.theme-transition *::after {
   }
 }
 
-/* Click bloom (idea 1) and theme sparkles (idea 5): little petals and pollen
-   made by js/main.js in a layer above the page that ignores the mouse */
+/* Click bloom (idea 1): round petals and pollen dots made by js/main.js in a
+   layer above the page that ignores the mouse */
 .fx-layer {
   position: fixed;
   inset: 0;
@@ -1682,27 +1645,14 @@ html.theme-transition *::after {
   pointer-events: none;
 }
 
-.fx-petal,
 .fx-dot {
   position: absolute;
   left: 0;
   top: 0;
+  border-radius: 50%;
   will-change: transform, opacity;
 }
 
-.fx-petal {
-  width: 10px;
-  height: 17px;
-  margin: -8px 0 0 -5px;
-  border: 1px solid rgba(47, 134, 214, 0.45);
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-}
-
-.fx-dot {
-  border-radius: 50%;
-}
-
-[data-theme="dark"] .fx-petal,
 [data-theme="dark"] .fx-dot {
   box-shadow: 0 0 8px rgba(91, 184, 245, 0.8);
 }
