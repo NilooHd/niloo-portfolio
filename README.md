@@ -36,7 +36,7 @@ placeholder automatically, with no code changes:
 
 | Where | File | Size |
 |---|---|---|
-| Work › Brand Identity | `images/project-1.jpg` | landscape, 16:11, about 1200 px wide |
+| Work › Bloomories | `images/project-1.jpg` (added: made from the prototype screens) | landscape, 16:11, about 1200 px wide |
 | Work › Editorial Design | `images/project-2.jpg` | same |
 | Work › Mobile App | `images/project-3.jpg` | same |
 | Work › Landing Page | `images/project-4.jpg` | same |
