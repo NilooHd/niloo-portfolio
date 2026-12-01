@@ -18,7 +18,10 @@ Everything is turned off for visitors who choose "reduce motion" in their system
 
 ## Layout grid
 
-The same grid as the column guides on the final Figma frames (03 Final Design):
+The same grid as the Figma grid styles **Grid/Desktop · 12 columns** and **Grid/Mobile · 4 columns**,
+which are applied to the final frames (03 Final Design). The numbers live in the Figma variables
+`grid/columns`, `grid/gutter` and `page/pad-x` (Final · Layout) and in `css/tokens.css`
+(`--grid-columns`, `--grid-gutter`, `--page-pad-x`):
 
 | | Columns | Gutter | Side margin |
 |---|---|---|---|

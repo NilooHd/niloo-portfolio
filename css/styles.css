@@ -97,19 +97,18 @@ html.theme-transition *::after {
    3. Layout helpers
    -------------------------------------------------------------------------- */
 
-/* Layout grid, the same as the column guides on the final Figma frames:
-   12 columns with 24px gutters on desktop and tablet, 4 columns with 16px
-   gutters on mobile. The side margin (--page-pad-x) is 102px at 1440 as in
-   Figma; on tablets it shrinks with the window (to 40px) so the columns keep
-   room, and on mobile it is 24px (tokens.css). Every section uses the same
-   margin, so all content shares one width. */
+/* Layout grid = the grid styles "Grid/Desktop · 12 columns" and
+   "Grid/Mobile · 4 columns" in Figma. --grid-columns and --grid-gutter come
+   from tokens.css (Figma variables grid/columns and grid/gutter): 12 columns
+   with 24px gutters on desktop and tablet, 4 with 16px on mobile. The side
+   margin (--page-pad-x) is 102px at 1440 as in Figma; on tablets it shrinks
+   with the window (to 40px) so the columns keep room, and on mobile it is
+   24px. Every section uses the same margin, so all content shares one width. */
 :root {
-  --grid-columns: 12;
-  --grid-gutter: 24px;
   /* Image proportions from Figma (aspect-ratio needs plain numbers, so these
-     can't be made from the px tokens): project cover 598×420, portrait 460×560 */
-  --work-cover-ratio: 598 / 420;
-  --portrait-ratio: 460 / 560;
+     can't be made from the px tokens): project cover 606×420, portrait 501×610 */
+  --work-cover-ratio: 606 / 420;
+  --portrait-ratio: 501 / 610;
 }
 
 @media (min-width: 769px) {
@@ -120,8 +119,6 @@ html.theme-transition *::after {
 
 @media (max-width: 768px) {
   :root {
-    --grid-columns: 4;
-    --grid-gutter: 16px;
     --work-cover-ratio: 342 / 260;
     --portrait-ratio: 342 / 420;
   }
@@ -1349,7 +1346,7 @@ html.theme-transition *::after {
   row-gap: var(--section-gap);
 }
 
-/* Portrait: 460×560 (342×420 on mobile), left on the grid, never wider than
+/* Portrait: fills columns 1-5 (501×610 at 1440; 342×420 on mobile), never wider than
    its columns (the height follows the width) */
 .portrait {
   --portrait-ease: 800ms ease-out;
@@ -1623,9 +1620,16 @@ html.theme-transition *::after {
   color: var(--c-text-primary);
 }
 
+/* Centred on columns 3-10 (8 of 12, 816px at 1440); full width on mobile */
 .contact__intro {
-  max-width: var(--header-w);
+  max-width: var(--contact-intro-w);
   color: var(--c-text-body);
+}
+
+@media (min-width: 769px) {
+  .contact__intro {
+    max-width: calc((100% - 11 * var(--grid-gutter)) / 12 * 8 + 7 * var(--grid-gutter));
+  }
 }
 
 .contact__actions {
