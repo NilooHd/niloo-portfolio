@@ -97,12 +97,50 @@ html.theme-transition *::after {
    3. Layout helpers
    -------------------------------------------------------------------------- */
 
+/* Layout grid, the same as the column guides on the final Figma frames:
+   12 columns with 24px gutters on desktop and tablet, 4 columns with 16px
+   gutters on mobile. The side margin (--page-pad-x) is 102px at 1440 as in
+   Figma; on tablets it shrinks with the window (to 40px) so the columns keep
+   room, and on mobile it is 24px (tokens.css). Every section uses the same
+   margin, so all content shares one width. */
+:root {
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+  /* Image proportions from Figma (aspect-ratio needs plain numbers, so these
+     can't be made from the px tokens): project cover 598×420, portrait 460×560 */
+  --work-cover-ratio: 598 / 420;
+  --portrait-ratio: 460 / 560;
+}
+
+@media (min-width: 769px) {
+  :root {
+    --page-pad-x: clamp(40px, 7.0834vw, 102px);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --grid-columns: 4;
+    --grid-gutter: 16px;
+    --work-cover-ratio: 342 / 260;
+    --portrait-ratio: 342 / 420;
+  }
+}
+
 /* Content is centred at 1440px max; section backgrounds stretch full width */
 .container {
   width: 100%;
   max-width: var(--page-width);
   margin-inline: auto;
   padding-inline: var(--page-pad-x);
+}
+
+/* Column grid for sections with columns (inspect it in Chrome DevTools ›
+   Elements › Layout). Children choose their columns with grid-column. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
 }
 
 /* Page sections: page colour with a fine grain ("Texture / Light|Dark" in
@@ -378,9 +416,9 @@ html.theme-transition *::after {
 /* --------------------------------------------------------------------------
    6. Header / Nav (Figma: Final / Nav)
    Sits on top of the hero background, so it is positioned over the hero.
-   Its height is fixed per breakpoint (--header-h) so the hero can leave
-   exactly that much room: 92px desktop, 134px tablet (toggle on a second
-   row), 92px mobile, as in Figma.
+   Its height is fixed (--header-h, 92px as in Figma) so the hero can leave
+   exactly that much room. Logo, links and theme toggle stay on one row at
+   every width.
    -------------------------------------------------------------------------- */
 :root {
   --header-h: 92px;
@@ -418,21 +456,21 @@ html.theme-transition *::after {
   max-width: none;
 }
 
-/* Links + theme toggle wrap like Figma's auto layout (row gap 12px) */
-.site-header__links {
-  flex: 1 0 0;
+/* Work · About · Contact, then the theme toggle as the last item: one row at
+   every width (the toggle moves to the footer on narrow phones) */
+.site-nav {
   min-width: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px var(--nav-link-gap);
 }
 
 .nav-list {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--nav-link-gap);
+}
+
+.nav-list__theme {
+  display: flex;
 }
 
 .nav-link {
@@ -656,21 +694,19 @@ html.theme-transition *::after {
   gap: var(--hero-gap);
   max-width: var(--page-width);
   margin-inline: auto;
-  padding: calc(var(--header-h) + var(--hero-pad-top)) var(--hero-pad-right) var(--hero-pad-bottom) var(--page-pad-x);
+  padding: calc(var(--header-h) + var(--hero-pad-top)) var(--page-pad-x) var(--hero-pad-bottom);
 }
 
+/* Text on columns 1-6, flower from column 7 (as on the Figma grid) */
 .hero__row {
   width: 100%;
-  display: flex;
   align-items: center;
-  gap: var(--hero-row-gap);
-  /* Figma keeps 182px free right of the flower at 1440; shrinks on smaller screens */
-  padding-right: clamp(0px, calc(100vw - 1258px), var(--hero-flower-pad));
+  row-gap: var(--hero-row-gap);
 }
 
 .hero__intro {
-  flex: 0 1 var(--hero-intro-w);
-  min-width: 300px;
+  grid-column: 1 / span 6;
+  max-width: var(--hero-intro-w);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -721,8 +757,10 @@ html.theme-transition *::after {
 
 /* Flower art: the exported SVG is 452×721 = Figma's 448×717 art + 2px padding */
 .hero__flower {
-  flex: none;
+  grid-column: 7 / -1;
+  justify-self: start;
   width: var(--hero-flower-w);
+  max-width: 100%;
   height: var(--hero-flower-art-h);
   display: flex;
   align-items: flex-end;
@@ -884,20 +922,16 @@ html.theme-transition *::after {
   transform: translateY(4px);
 }
 
-/* Tablet + mobile: flower stacks under the text, centred */
+/* Tablet + mobile: flower stacks under the text (full width, centred) */
 @media (max-width: 1199px) {
-  .hero__row {
-    flex-wrap: wrap;
-    padding-right: 0;
-  }
-
-  .hero__intro {
-    flex: 0 1 var(--hero-intro-w);
-    min-width: 0;
+  .hero__intro,
+  .hero__flower {
+    grid-column: 1 / -1;
   }
 
   .hero__flower {
-    width: 100%;
+    justify-self: stretch;
+    width: auto;
   }
 }
 
@@ -905,15 +939,15 @@ html.theme-transition *::after {
    9. Process (Figma: Final / Sections › Process + Process Stage)
    -------------------------------------------------------------------------- */
 
-/* 4 columns → 2×2 (tablet) → 1 column (mobile); cards keep their own height */
+/* Each card spans 3 of 12 columns → 6 (2×2, tablet) → all 4 (mobile).
+   Cards keep their own height. */
 .stages {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
-  gap: 8px var(--stack-md);
+  row-gap: 8px;
 }
 
 .stage {
+  grid-column: span 3;
   --stage-ink: var(--c-icon-stroke);
   --stage-ease: 600ms ease;
   display: flex;
@@ -1000,26 +1034,30 @@ html.theme-transition *::after {
 
 /* Hover / focus: card tints, text darkens, lily grows (600ms, gentle).
    Hover colours are fixed in Figma, so they stay the same in dark mode
-   (where --c-hover-bg is pink). */
-.stage:hover,
-.stage:focus-within {
-  --stage-ink: #11485F;
-  background-color: var(--c-hover-bg);
-}
+   (where --c-hover-bg is pink). The tinted card needs the 20px padding, so
+   the tint and dark text only apply on tablet/desktop: on mobile the card has
+   no padding (its text lines up with the rest of the page) and no tint. */
+@media (min-width: 769px) {
+  .stage:hover,
+  .stage:focus-within {
+    --stage-ink: #11485F;
+    background-color: var(--c-hover-bg);
+  }
 
-.stage:hover .stage__label,
-.stage:focus-within .stage__label {
-  color: #0A1E28;
-}
+  .stage:hover .stage__label,
+  .stage:focus-within .stage__label {
+    color: #0A1E28;
+  }
 
-.stage:hover .stage__name,
-.stage:focus-within .stage__name {
-  color: #0E3A4D;
-}
+  .stage:hover .stage__name,
+  .stage:focus-within .stage__name {
+    color: #0E3A4D;
+  }
 
-.stage:hover .stage__text,
-.stage:focus-within .stage__text {
-  color: #1E2F38;
+  .stage:hover .stage__text,
+  .stage:focus-within .stage__text {
+    color: #1E2F38;
+  }
 }
 
 .stage:hover .stage__arrow,
@@ -1092,14 +1130,22 @@ html.theme-transition *::after {
 }
 
 @media (max-width: 1199px) {
-  .stages {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .stage {
+    grid-column: span 6;
   }
 }
 
+/* Mobile: no hover padding, so the text sits on the page margin like the
+   heading above it; 40px between the cards (as in the mobile Figma frame) */
 @media (max-width: 768px) {
   .stages {
-    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+
+  .stage {
+    grid-column: 1 / -1;
+    padding: 0;
+    border-radius: 0;
   }
 }
 
@@ -1116,17 +1162,17 @@ html.theme-transition *::after {
   gap: 24px 40px;
 }
 
-/* 2 columns (598px at 1440) → 1 column on mobile */
+/* Two cards per row: each spans 6 of 12 columns (606px at 1440);
+   one card per row (all 4 columns) on mobile */
 .projects {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: var(--grid-gap-y) var(--grid-gap-x);
+  row-gap: var(--grid-gap-y);
 }
 
 .project {
   --project-ease: 400ms ease-out;
   --project-ink: var(--c-icon-stroke);
+  grid-column: span 6;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1134,12 +1180,13 @@ html.theme-transition *::after {
   gap: var(--stack-md);
 }
 
-/* Cover: 420px tall (260 on mobile), radius 24, tinted placeholder */
+/* Cover: keeps Figma's proportions (598×420, 342×260 on mobile) at any
+   card width, radius 24, tinted placeholder */
 .project__cover {
   position: relative;
   display: block; /* also when the cover is a link to a case study */
   width: 100%;
-  height: var(--work-cover-h);
+  aspect-ratio: var(--work-cover-ratio);
   border-radius: 24px;
   overflow: hidden;
   background-color: var(--c-bg-tint);
@@ -1273,8 +1320,8 @@ html.theme-transition *::after {
 }
 
 @media (max-width: 768px) {
-  .projects {
-    grid-template-columns: minmax(0, 1fr);
+  .project {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1294,23 +1341,24 @@ html.theme-transition *::after {
     color-mix(in srgb, var(--c-bg-tint) 0%, transparent) 100%);
 }
 
-/* Portrait + text side by side, centred vertically; stacks when it can't fit */
+/* Portrait on columns 1-5 and text on columns 7-12, centred vertically;
+   stacked (portrait first) when they no longer fit side by side */
 .about__row {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--section-gap);
+  row-gap: var(--section-gap);
 }
 
-/* Portrait: 460×560 (342×420 on mobile) */
+/* Portrait: 460×560 (342×420 on mobile), left on the grid, never wider than
+   its columns (the height follows the width) */
 .portrait {
   --portrait-ease: 800ms ease-out;
   position: relative;
-  flex-shrink: 0;
+  grid-column: 1 / span 5;
+  justify-self: start;
   width: var(--about-art-w);
   max-width: 100%;
-  height: var(--about-art-h);
+  aspect-ratio: var(--portrait-ratio);
 }
 
 /* Arch: round top (999px), 28px bottom corners */
@@ -1472,7 +1520,8 @@ html.theme-transition *::after {
 }
 
 .about__text {
-  flex: 0 1 var(--about-text-w);
+  grid-column: 7 / -1;
+  max-width: var(--about-text-w);
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -1516,6 +1565,14 @@ html.theme-transition *::after {
   border-radius: 999px;
   color: var(--c-text-heading);
   white-space: nowrap;
+}
+
+/* Narrow tablets and phones: portrait above the text, both on the full grid */
+@media (max-width: 1023px) {
+  .portrait,
+  .about__text {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Compact primary button (Send an email): 28px left, 26px right */
@@ -1788,6 +1845,28 @@ html.theme-transition *::after {
   inset: -12px -6px;
 }
 
+/* Very narrow phones (< 375px): only the ✕ is shown so the top bar fits on
+   one row; "Close" stays readable for screen readers */
+@media (max-width: 374px) {
+  /* Long eyebrows may wrap instead of running past the page margin */
+  .eyebrow {
+    white-space: normal;
+  }
+
+  .case-close__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .case-close::before {
+    inset: -13px;
+  }
+}
+
 .case-section {
   padding-bottom: var(--section-gap);
 }
@@ -1829,25 +1908,33 @@ html.theme-transition *::after {
   color: var(--c-text-body);
 }
 
-/* Heading (360px) on the left, text (640px) on the right; stacks when narrow */
+/* Heading on columns 1-5, text on columns 7-12 (like About); both on the
+   full grid, heading above the text, when the window is narrower */
 .case-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  column-gap: var(--section-gap);
+  align-items: start;
+  row-gap: var(--section-gap);
 }
 
 .case-row__heading {
-  flex: 0 0 360px;
-  max-width: 100%;
+  grid-column: 1 / span 5;
   color: var(--c-text-primary);
 }
 
 .case-row__text {
-  flex: 0 1 var(--about-text-w);
+  grid-column: 7 / -1;
   min-width: 0;
   color: var(--c-text-body);
+}
+
+@media (max-width: 1023px) {
+  .case-row__heading,
+  .case-row__text {
+    grid-column: 1 / -1;
+  }
+
+  .case-row__text {
+    max-width: var(--about-text-w);
+  }
 }
 
 /* Project info: Team, Role, Tools, Year */
@@ -1855,6 +1942,7 @@ html.theme-transition *::after {
   display: flex;
   flex-wrap: wrap;
   gap: 20px 24px;
+  margin-top: var(--stack-lg);
 }
 
 .case-info__item {
@@ -1938,16 +2026,19 @@ html.theme-transition *::after {
   background-repeat: no-repeat;
 }
 
-/* Gallery: 2 columns of 598 × 380 under the banner (1 column on mobile) */
+/* Gallery under the banner: each image spans 6 of 12 columns (606 × 380 at
+   1440); one per row (all 4 columns) on mobile. Gutter between rows too. */
 .case-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--grid-gap-x);
+  row-gap: var(--grid-gutter);
 }
 
-/* Same space between the section banner and the grid as between grid cards */
+.case-grid > .case-image {
+  grid-column: span 6;
+}
+
+/* Same space between the section banner and the grid as between grid images */
 .case-image + .case-grid {
-  margin-top: var(--grid-gap-x);
+  margin-top: var(--grid-gutter);
 }
 
 /* Previous / Next project: text + arrow with a full pink underline */
@@ -2009,25 +2100,23 @@ html.theme-transition *::after {
     --case-grid-h: 240px;
   }
 
-  .case-row__heading {
-    flex-basis: 100%;
-  }
-
-  .case-row__text {
-    flex-basis: 100%;
-  }
-
   .case-info__item {
     width: 150px;
   }
 
-  .case-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .case-grid > .case-image {
+    grid-column: 1 / -1;
   }
 
-  /* Eyebrows on narrow phones: the accent line shrinks instead of overflowing */
+  /* Eyebrows on phones: the accent line shrinks instead of overflowing */
   .eyebrow {
     max-width: 100%;
+  }
+
+  /* The key visual's title sits on the left of the board: keep it in view
+     when the wide image is cropped on phones */
+  .case-image__img--keep-left {
+    background-position: 15% center;
   }
 
   .eyebrow::after {
@@ -2046,36 +2135,35 @@ html.theme-transition *::after {
    15. Responsive layout
    -------------------------------------------------------------------------- */
 
-/* Tablet + mobile (≤ 1199px): nav links on the first row, theme toggle on the
-   second row */
-@media (max-width: 1199px) {
+/* Tablet: the nav keeps one row, so the space between links shrinks with the
+   window (64px at 1440, about 35px at 769) */
+@media (min-width: 769px) and (max-width: 1439px) {
   :root {
-    --header-h: 134px;
-  }
-
-  .site-header__links > nav {
-    flex-basis: 100%;
-  }
-
-  .nav-list {
-    justify-content: flex-end;
+    --nav-link-gap: clamp(32px, 4.5vw, 64px);
   }
 }
 
 /* Mobile (≤ 768px): full-width container with mobile padding */
 @media (max-width: 768px) {
-  :root {
-    /* 92px like Figma: the two nav rows are centred and overflow the padding
-       a little, exactly as in the Figma mobile frame */
-    --header-h: 92px;
-  }
-
-  .container {
+  .container,
+  .hero__content {
     max-width: none;
   }
 
-  .site-header__links {
-    gap: 12px;
+  /* Smaller toggle so logo, links and toggle share one row */
+  .theme-toggle {
+    padding: 3px;
+  }
+
+  .theme-toggle::before {
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 8px) / 2);
+  }
+
+  .theme-toggle__option {
+    padding: 6px 10px;
   }
 
   /* Bigger touch targets for the nav links (at least 44px tall) */
@@ -2090,7 +2178,7 @@ html.theme-transition *::after {
 
   /* Theme toggle options: 44px tall tap area */
   .theme-toggle__option::after {
-    inset: -8px -1px;
+    inset: -10px -1px;
   }
 
   /* Text links and the scroll arrow: invisible 44px tap area around them
@@ -2121,6 +2209,36 @@ html.theme-transition *::after {
   .hero__eyebrow::after {
     flex-shrink: 1;
     min-width: 24px;
+  }
+}
+
+/* Theme toggle in the footer: only on narrow phones, where the header row has
+   no room for it. Only one of the two toggles is ever shown (the hidden one is
+   display: none, so the keyboard skips it). */
+.site-footer__theme {
+  display: none;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-footer__theme-label {
+  color: var(--c-text-label);
+}
+
+/* Very narrow phones: a little less space between the nav links */
+@media (max-width: 374px) {
+  :root {
+    --nav-link-gap: 16px;
+  }
+}
+
+@media (max-width: 599px) {
+  .nav-list__theme {
+    display: none;
+  }
+
+  .site-footer__theme {
+    display: flex;
   }
 }
 

@@ -16,6 +16,25 @@ One-page portfolio for Niloofar Haddadi, built in semantic HTML and plain CSS fr
 Everything is turned off for visitors who choose "reduce motion" in their system settings.
 `js/main.js` holds the theme toggle and these effects (the Dev Handoff planned JS for the toggle only).
 
+## Layout grid
+
+The same grid as the column guides on the final Figma frames (03 Final Design):
+
+| | Columns | Gutter | Side margin |
+|---|---|---|---|
+| Desktop (1440) | 12 | 24px | 102px |
+| Tablet (769-1439) | 12 | 24px | shrinks with the window, 102 → 40px |
+| Mobile (≤ 768) | 4 | 16px | 24px (as in the Figma mobile frames) |
+
+Sections with columns use real CSS Grid (`.grid` in `css/styles.css`), so you can see the
+columns in Chrome DevTools › Elements › Layout › Grid: the hero (text on columns 1-6, flower
+from 7), the process cards (3 columns each → 2×2 on tablet → stacked), the project cards
+(6 columns each, one per row on mobile), About and the case study rows (image or heading on
+1-5, text on 7-12, stacked below 1024px) and the case study gallery.
+
+The Light/Dark toggle is the last item of the navigation. On phones narrower than 600px there
+is no room for it in the header row, so it sits in the footer instead.
+
 ## Files
 
 | Path | What it is |

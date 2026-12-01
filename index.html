@@ -59,20 +59,21 @@
         <img class="only-dark" src="images/logo-dark.svg" width="107" height="49" alt="">
       </a>
 
-      <div class="site-header__links">
-        <nav aria-label="Main">
-          <ul class="nav-list">
-            <li><a class="nav-link t-nav" href="#work">Work</a></li>
-            <li><a class="nav-link t-nav" href="#about">About</a></li>
-            <li><a class="nav-link t-nav" href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-
-        <div class="theme-toggle" role="group" aria-label="Colour theme">
-          <button class="theme-toggle__option theme-toggle__option--light t-small" type="button" data-theme-option="light" aria-pressed="true">Light<span class="visually-hidden"> mode</span></button>
-          <button class="theme-toggle__option theme-toggle__option--dark t-small" type="button" data-theme-option="dark" aria-pressed="false">Dark<span class="visually-hidden"> mode</span></button>
-        </div>
-      </div>
+      <!-- Links, then the Light/Dark toggle as the last item, all on one row.
+           On narrow phones (< 600px) the toggle moves to the footer instead. -->
+      <nav class="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link t-nav" href="#work">Work</a></li>
+          <li><a class="nav-link t-nav" href="#about">About</a></li>
+          <li><a class="nav-link t-nav" href="#contact">Contact</a></li>
+          <li class="nav-list__theme">
+            <div class="theme-toggle" role="group" aria-label="Colour theme">
+              <button class="theme-toggle__option theme-toggle__option--light t-small" type="button" data-theme-option="light" aria-pressed="true">Light<span class="visually-hidden"> mode</span></button>
+              <button class="theme-toggle__option theme-toggle__option--dark t-small" type="button" data-theme-option="dark" aria-pressed="false">Dark<span class="visually-hidden"> mode</span></button>
+            </div>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
 
@@ -84,7 +85,7 @@
       </div>
 
       <div class="hero__content">
-        <div class="hero__row">
+        <div class="hero__row grid">
           <div class="hero__intro">
             <p class="hero__eyebrow t-hero-eyebrow">Digital designer</p>
             <h1 id="hero-title" class="hero__name t-display-name">Niloofar Haddadi</h1>
@@ -155,7 +156,7 @@
         <!-- Lily icons: inline so the strokes follow the theme. On hover each path
              morphs to the "active" icon (CSS d: path(...)), like Figma's Smart Animate.
              Paths from images/icon-*-rest.svg / icon-*-active.svg. -->
-        <ol class="stages">
+        <ol class="stages grid">
           <li class="stage" data-reveal style="--i: 0">
             <svg class="stage__icon" viewBox="2 2 80 80" width="80" height="80" aria-hidden="true" focusable="false">
               <g class="stage__icon-rest">
@@ -266,7 +267,7 @@
           <a class="link-underline t-label" href="#">View all work</a>
         </div>
 
-        <ul class="projects">
+        <ul class="projects grid">
           <li class="project" data-reveal style="--i: 0">
             <!-- Cover: images/project-1.jpg (Bloomories, made from the prototype screens).
                  Clicking the cover opens the case study (same link as "View case study"). -->
@@ -417,7 +418,7 @@
 
     <!-- Final / Sections › About (+ Final / Portrait) -->
     <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="container about__row">
+      <div class="container about__row grid">
         <!-- Portrait: put images/portrait.jpg in the images folder and it replaces the placeholder -->
         <div class="portrait" data-reveal>
           <div class="portrait__arch">
@@ -500,6 +501,14 @@
     <div class="container">
       <div class="site-footer__bar">
         <p class="site-footer__copy t-footer">© 2026 Niloofar Haddadi - Designed with care</p>
+        <!-- Light/Dark toggle for narrow phones only (the header has no room there) -->
+        <div class="site-footer__theme">
+          <span class="site-footer__theme-label t-caption" aria-hidden="true">Theme</span>
+          <div class="theme-toggle" role="group" aria-label="Colour theme">
+            <button class="theme-toggle__option theme-toggle__option--light t-small" type="button" data-theme-option="light" aria-pressed="true">Light<span class="visually-hidden"> mode</span></button>
+            <button class="theme-toggle__option theme-toggle__option--dark t-small" type="button" data-theme-option="dark" aria-pressed="false">Dark<span class="visually-hidden"> mode</span></button>
+          </div>
+        </div>
         <a class="back-to-top t-caption" href="#top">
           Back to top
           <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 11.6667V2.33333M10.8889 6.22222L7 2.33333L3.11111 6.22222"/></svg>
